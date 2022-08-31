@@ -18,7 +18,7 @@ It covers useful tips how to deal with other topics like secret management.
 Document contains steps needed for automated creation single instance of Airflow.
 All the information in this document should be reflected in the project.
 
-##Requirements
+Requirements
 - git - command line tool
 - github.com  account
 - permissions for https://github.com/DsAirKube  organization
@@ -26,7 +26,7 @@ All the information in this document should be reflected in the project.
 - docker
 
 
-##Procedures
+Procedures
 ##step 1
 - Clone GitHub repositorium from:
  
