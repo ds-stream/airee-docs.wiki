@@ -25,8 +25,6 @@ Requirements
 - GitHub personal access token (PAT)
 - docker
 
-
-Procedures
 step 1
 - Clone GitHub repositorium from:
  
@@ -35,6 +33,7 @@ step 1
  https://github.com/DsAirKube/airee-controller/blob/master/README.md and follow instructions in README.md file
 
 step 2
+
 Go to GitHub account and check 3 new repositories:
 - [ ] test123_infra_dev
 - [ ] test123_app_dev
@@ -42,6 +41,7 @@ Go to GitHub account and check 3 new repositories:
 
 In Actions tab you can check the progress of environment creation.
 When workflows in infra and app repositories are marked as done you can go to GCP environment.
+
 step 3
 - Log into https://console.cloud.google.com/home/dashboard?project=dsstream-airflowk8s 
 - Go to GKE Cluster Product
@@ -50,6 +50,7 @@ step 3
 In Service&Ingress Tab you can check UI link to Airflow instance.
 
 step 4
+
 Click on airflow-webserver endpoint and login to Airflow with credentials: admin/admin
 
 step 5
