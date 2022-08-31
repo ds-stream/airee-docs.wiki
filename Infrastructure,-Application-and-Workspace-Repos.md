@@ -72,7 +72,7 @@ This repository stores DAG’s files that are used in airflow image build.  Ther
 This repository stores terraform files that create whole infrastructure. Each of terraform file has comments and links to the official documentation.
 Resposnible for deploying infrastructure is .github/workflows. It stores github workflow files. Description [here](https://dev.azure.com/AirKube/AirKube/_wiki/wikis/AirKube.wiki/77/GitHub-CI-CD-workflows).
 
-![Terraform Infrastructure (1).png](/.attachments/Terraform%20Infrastructure%20(1)-1f4dc58e-5ecf-4d66-b759-d0df4908cadd.png)
+![](https://github.com/ds-stream/Airee-docs/blob/main/Wiki_images/Airee%20Infra_repo.png)
 
 There is also two files: **destroy_infra.sh** and **sync_cloud.sh**.
 
