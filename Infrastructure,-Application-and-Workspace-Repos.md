@@ -1,0 +1,107 @@
+[[_TOC_]]
+
+# Airee repos structure
+There are three types of repositories: **app, infra, workspace**. 
+Repos structure is shown below:
+ ![Blank board (2).png](/.attachments/Blank%20board%20(2)-2513a792-12ce-4a48-8c2a-6782969529b6.png)
+- App repo contains Airflow yaml files ,Flux configuration, Dockerfile used to build Airflow image and gcp_main.sh script that apply Kubernetes yamls.
+- Infra repo contains terraform files with components required to build whole infrastructure and configure Kubernetes Cluster.
+- Workspace repo contains DAG files.
+
+Each of these repos are templated by cookiecutter (https://cookiecutter.readthedocs.io/en/stable/). Therefore in every repo there is cookiecutter.json file. This file defines the values that are used to fill in wildcards.
+
+# [App repo](https://github.com/DsAirKube/template_app_dev)
+App repo stores Airflow yaml files to get Airflow alive. Here is [Flux](https://fluxcd.io/) also, which is application to compare Kubernetes yamls state with github repository and apply changes to the Cluster.
+
+Resposnible for applying yamls to the Cluster is **.github/workflows**. It stores github workflow files. Description [here](https://dev.azure.com/AirKube/AirKube/_wiki/wikis/AirKube.wiki/77/GitHub-CI-CD-workflows).
+ 
+## app/
+app folder contains two files:  **airflow.cfg** and **requirements.txt**.
+**airflow.cfg** is a configuration file that stores the Airflow configuration like paths, dag concurrency, backend links etc. 
+**requirements.txt** stores additional packages that will be install during Dockerfile execution. It can be blank.
+
+## yamles/
+yamles folder contains kubernetes manifests that’s bring Airflow to live. List of yamls: 
+
+- airflow_nfs_pvc.yaml
+   Create pvc for NFS disk.
+- airflow_nfsserver_deployment.yaml
+Deploy NFS server to manage GCP disk. It is NFS file system because there are no ReadWriteMany systems for GCP.
+- airflow_pod_template.yaml
+Template pod definition in case of Kubernetes Executor in Airflow.
+- airflow_redis_deployment.yaml
+Redis Deployment for manage task queue in Airflow
+- airflow_roles.yaml
+Grant Airflow specific roles in Kubernetes.
+- airflow_scheduler_deployment.yaml
+Airflow Scheduler deployment manifest.
+- airflow_secret.yaml
+Airflow secrets for backend etc.
+- airflow_service.yaml
+Expose Airflow webserver to external IP.
+- airflow_webserver_deployment.yaml
+Airflow Webserver deployment manifest.
+- airflow_worker_deployment.yaml
+Airflow Worker deployment manifest.
+- kustomization.yaml
+Definition with yamls Flux has to maintain.
+- pgbouncer.yaml
+Connector to the PostgreSQL database in GCP.
+
+
+
+## yamles/airflow_mode_config
+This directory stores configuration files with resources information passed to the Kubernetes deployments (worker, webserver, scheduler) when cookiecutter templating.
+
+
+## Flux
+Directory contains [Flux](https://fluxcd.io/) configuration files. List of yamls:
+- airee-autoupdate.yaml
+- airee-gcr-sync.yaml
+- airee-image-policy.yaml
+- airee-image-scaning.yaml
+- airee-kustomization.yaml
+- airee-source.yaml
+
+Flux documentation here.
+
+# [Workspace repo](https://github.com/DsAirKube/template_workspace_data_dev)
+This repository stores DAG’s files that are used in airflow image build.  There is also **.github/workflows** directory that stores github workflow files. Description [here](https://dev.azure.com/AirKube/AirKube/_wiki/wikis/AirKube.wiki/77/GitHub-CI-CD-workflows).
+
+# [Infra repo](https://github.com/DsAirKube/template_infra_dev)
+This repository stores terraform files that create whole infrastructure. Each of terraform file has comments and links to the official documentation.
+Resposnible for deploying infrastructure is .github/workflows. It stores github workflow files. Description [here](https://dev.azure.com/AirKube/AirKube/_wiki/wikis/AirKube.wiki/77/GitHub-CI-CD-workflows).
+
+![Terraform Infrastructure (1).png](/.attachments/Terraform%20Infrastructure%20(1)-1f4dc58e-5ecf-4d66-b759-d0df4908cadd.png)
+
+There is also two files: **destroy_infra.sh** and **sync_cloud.sh**.
+
+**destroy_infra.sh** is used to destroy whole infrastructure in correct order.
+**sync_cloud.sh** is used to monitor infrastrusture’s state (up/down). More informations [here](https://dev.azure.com/AirKube/AirKube/_wiki/wikis/AirKube.wiki/74/Self-hosted-runner).
+
+
+## service/
+This directory contains :
+
+- backend.tf
+Responsible for connect to the GCP bucket
+- dashboard.tpl
+This dashboard monitor Cluster and brings information about status, health etc.
+- infrastructure.tf
+Terraform file responsible for deploy whole infrastructure in GCP eg. VPC, Database, Database User, Cluster, Nodepools, Secrets in Secrets Manager
+- kube_docker_registry_config.json
+- kubernetes.tf
+Terraform file with github and flux resources. Also it contains some Kubernetes resources (namespace, configmap).
+- outputs.tf
+Output with connection string to the Cluster.
+- provider.tf
+List of providers with proper version.
+- variables.tf
+
+
+## storage/
+
+This directory contains: 
+- main.tf
+This file is responsible for create bucket in GCP.
+- variables.tf
