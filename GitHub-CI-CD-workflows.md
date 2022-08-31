@@ -3,13 +3,13 @@
 - [Overview](#overview)
 - [App repo](#app-repo)
   - [build_image_web.yaml/](#build_image_webyaml)
-  - [build_image_worker.yaml](#build_image_worker.yaml)
+  - [build_image_worker.yaml](#build_image_workeryaml)
 - [Workspace repo](#workspace-repo)
-  - [trigger_build_image.yaml](#trigger_build_image.yaml)
+  - [trigger_build_image.yaml](#trigger_build_imageyaml)
 - [Infra repo](#infra-repo)
-  - [trigger_build_image.yaml](#trigger_build_image.yaml)
-  - [cicdsetup.yaml](#cicdsetup.yaml)
-  - [cicddestroy.yaml](#cicddestroy.yaml)
+  - [trigger_build_image.yaml](#trigger_build_imageyaml)
+  - [cicdsetup.yaml](#cicdsetupyaml)
+  - [cicddestroy.yaml](#cicddestroyyaml)
 # Overview
 In order to automate specific tasks, the mechanism used is CI / CD GitHub Action. The tasks are performed in individual repositories. A preview of the completed tasks can be found in the Action tab. The files responsible for executing tasks are always located in .github / workflows. The files have a .yaml extension and have a special structure inside.
 
