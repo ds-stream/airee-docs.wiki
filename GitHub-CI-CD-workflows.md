@@ -2,7 +2,7 @@
 
 - [Overview](#overview)
 - [App repo](#app-repo)
-  - [build_image_web.yaml/](#build_image_web.yaml)
+  - [build_image_web.yaml/](#build_image_webyaml)
   - [build_image_worker.yaml](#build_image_worker.yaml)
 - [Workspace repo](#workspace-repo)
   - [trigger_build_image.yaml](#trigger_build_image.yaml)
