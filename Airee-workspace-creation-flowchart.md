@@ -10,7 +10,7 @@
 
 To give you the best understanding of the whole Airee infrastructure let's take a look at it from high level perspective and walk through an example of Airee workspace creation. This process touches all components used in the current solution, so you will be able to get familiar with all parts and their purpose.
 
-
+![](https://github.com/ds-stream/Airee-docs/blob/main/Wiki_images/Airee%20workspace%20creation.png)
 
 # Prerequisites
 
