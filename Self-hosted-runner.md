@@ -20,7 +20,7 @@ Runner allows you to run selected pipelines. Predefined yaml files of the CI / C
 
 # Azure Version
 ## Diagram
-![diagram-runner.drawio.png](/.attachments/diagram-runner.drawio-9a5fd14d-0991-4a0a-a67d-31f31fb80012.png)
+![](https://github.com/ds-stream/Airee-docs/blob/main/Wiki_images/Diagram%20runner.png)
 ## Steps to execute
 In order to make it works you should follow these steps:
 
