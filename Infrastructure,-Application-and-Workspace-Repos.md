@@ -10,8 +10,8 @@
 
 - [Workspace repo](#workspace-repo)
 - [Infra repo](#infra-repo)
-  - [service/](#service/)
-  - [storage/](#storage/)
+  - [service/](#service)
+  - [storage/](#storage)
 
 # Airee repos structure
 There are three types of repositories: **app, infra, workspace**. 
