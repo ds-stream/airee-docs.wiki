@@ -4,7 +4,7 @@
 - [App repo](#app-repo)
   - [app/](#app)
   - [yamles/](#yamles)
-  - [yamles/airflowmodeconfig](#yamles/airflowmodeconfig) 
+  - [yamles/airflow_mode_config](#yamles/airflow_mode_config) 
   - [Flux](#flux)
 
 
