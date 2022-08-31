@@ -1,4 +1,17 @@
-[[_TOC_]]
+# List of context
+
+- [Airee repos structure](#airee-repos-structure)
+- [App repo](#app-repo)
+  - [app/](#app)
+  - [yamles/](#yamles)
+  - [yamles/airflowmodeconfig](#yamles/airflowmodeconfig) 
+  - [Flux](#flux)
+
+
+- [Workspace repo](#workspace-repo)
+- [Infra repo](#infra-repo)
+  - [service/](#service/)
+  - [storage/](#storage/)
 
 # Airee repos structure
 There are three types of repositories: **app, infra, workspace**. 
