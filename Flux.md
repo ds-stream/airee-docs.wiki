@@ -3,7 +3,7 @@
 - [Overview](#overview)
 - [Bootstrap](#bootstrap)
 - [Configuration](#configuration)
-- [Source and Customize Controller](#source-and-customize-controller)
+- [Source and Kustomize Controller](#source-and-kustomize-controller)
 - [Image Automation](#image-automation)
 
 
@@ -242,7 +242,7 @@ contains configuration for Flux Kustomization controller. More information in [S
 - airee-source.yaml
 contains configuration for Flux Source controller. More information in [Source and Kustomize Controller](#source-and-kustomize-controller)
 
-# Source and Customize Controller
+# Source and Kustomize Controller
 
 Source Controller provides a common interface for artifacts acquisition from git repository. In our case it is the same repository where manifest is placed. As was mentioned before, flux install/configuration files can be places separately from application repository. Configuration manifest file is placed in /flux/airee-source.yaml. Scanning interval for checking changes is set to 30 second.
 
