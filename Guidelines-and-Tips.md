@@ -544,12 +544,12 @@ git commit -m 'Decrease number of replicas to 0'
 git push
 ```
 
-step 4
+step 3
 
 Go to GitHub and check Actions tab for both repositories.
 When workflows in Actions tab are finished check changes on GCP cluster.
 
-step 5
+step 4
 
 Login to GCP.
 Go to Kubernetes Cluster.
