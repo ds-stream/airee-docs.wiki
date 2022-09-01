@@ -287,15 +287,18 @@ Go to Airflow web page and check your changes.
 
 Steps needed for manual changing passwords in working infrastructure of Airflow.
 
-##Procedures
-##step 1
+Procedures
+
+step 1
+
 - On GCP from Google Cloud Console go to Security and then to your Secret Manager https://console.cloud.google.com/security/secret-manager
 - Choose Secret where your password is kept.
 - Press New Version tab and input new secret value or import it directly from the file. 
 - Check the box 'Disable all past versions'.
 - Press Add New Version.
 
-##step 2
+step 2
+
 Updating password in image.
 
 - Go to GitHub repositorium w_app_dev
