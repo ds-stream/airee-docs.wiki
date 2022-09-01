@@ -15,8 +15,7 @@ It covers useful tips how to deal with other topics like secret management.
 
 # Airee workspace create
 
-Document contains steps needed for automated creation single instance of Airflow.
-All the information in this document should be reflected in the project.
+Steps needed for automated creation single instance of Airflow.
 
 Requirements
 - git - command line tool
