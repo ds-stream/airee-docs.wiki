@@ -310,13 +310,16 @@ w-name of workspace
 
 Steps needed to register domain in GCP and for generating SSL certificates. 
 
-## Procedures
-- ###Register domain in GCP
+Procedures
+
+- Register domain in GCP
 
 To register domain follow steps from Google Cloud official documentation: https://cloud.google.com/domains/docs/register-domain#console
 
-- ###Generate certificates for the registered domain
-###step 1
+- Generate certificates for the registered domain
+
+step 1
+
 Create file **.env** with the content: 
 ```
 #Country Name (2 letter code) [AU]:
@@ -335,9 +338,12 @@ OrganizationalUnitName="Org Unit"
 CommonName=""
 EmailAddress=""
 ```
-###step 2
+step 2
+
 Fill in content with your values.
-###step 3
+
+step 3
+
 Create file **gen.txt** with the content: 
 ```
 set -euo pipefail
@@ -409,27 +415,39 @@ rm ./Certs/$domainname.srl
 rm ./Certs/extensions.ext
 rm ./Certs/private.key
 ```
-###If you want to add IP to the certificate modify the extensions.ext file by adding a new line with your IP. (IP.1 = 0.0.0.0).
+
+If you want to add IP to the certificate modify the extensions.ext file by adding a new line with your IP. (IP.1 = 0.0.0.0).
 
 
-###step 4
+step 4
+
 Run script _./gen.sh -d <your_domain_name>_ and pass the same information as in **.env** file
-###step 5
+
+step 5
+
 In folder **Certs** new certificates: **.crt** file, **.key** file and **.pem** file appeared.
-###step 6
+
+step 6
+
 Go to your Secret Manager (https://console.cloud.google.com/security/secret-manager)
-###step 7
+
+step 7
+
 Add your certificate: **.crt** file and key: **.key**  file  to secrets.
 1.  Press Create Secret
 1.  Fill in the Name field
 1.  Browse your **.cert**/**.key** file
-###step 8
+
+step 8
+
 Add **.pem** file to your browser for example to the Google Chrome .
 1. Go to [chrome://settings/security?search=cert]()
 1. In Security go to Manage certificates
 1. In Certificates pick Thrusted Root Certification Authorities
 1. Import your **.pem** file
-###step 9
+
+step 9
+
 Certificates are generated.
 
 #Airee pause infrastructure 
