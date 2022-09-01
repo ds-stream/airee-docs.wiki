@@ -214,12 +214,15 @@ Check your cluster if all changes to workloads are applied.
 Steps needed to destroy Airflow workspace.
 
 
-## Procedures
+Procedures
  
-##step 1
+step 1
+
 Go to file status.json in w_infra_dev repositorium
 w-workspace name
-##step 2
+
+step 2
+
 - [ ] Change content of the file status.json from:
 ```
 {
