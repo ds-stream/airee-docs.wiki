@@ -63,7 +63,8 @@ Run DAGs
 
 Steps needed for scaling infrastructure of Airflow instance up or down.
 
-## Procedures
+Procedures
+
 In order to scale up/down infrastructure you need to perform commits in two repositories:
 - [ ]  w_infra_dev 
 - [ ]  w_app_dev
@@ -80,7 +81,9 @@ Task concurrency on default =32
 **Example** 
 
 Scaling up infrastructure from small size to standard:
-##step 1
+
+step 1
+
 - Clone repositorium w_infra_dev with the command:
  
 
@@ -127,7 +130,7 @@ git commit -m 'Scale to standard env size'
 git push
 ```
 
-##step 2
+step 2
 
 - Clone repositorium w_app_dev with the command:
 
@@ -161,7 +164,7 @@ spec:
 
 - Save your changes.
 
-##step 3
+step 3
 
 - Go to app file and edit airflow.cfg
 
@@ -194,11 +197,14 @@ git add .
 git commit -m 'Scale to standard env size'
 git push
 ```
-##step 4
+
+step 4
+
 Go to GitHub and check Actions tab for both repositories.
 When workflows in Actions tab are finished check changes on GCP cluster.
 
-##step 5
+step 5
+
 Login to GCP.
 Go to Kubernetes Cluster.
 Check your cluster if all changes to workloads are applied.
