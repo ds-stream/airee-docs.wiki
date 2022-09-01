@@ -59,7 +59,7 @@ step 5
 
 Run DAGs 
 
-#Airee workspace update
+# Airee workspace update
 
 Steps needed for scaling infrastructure of Airflow instance up or down.
 
