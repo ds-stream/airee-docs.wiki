@@ -253,14 +253,16 @@ Your workspace had been destroyed.
 Steps needed to update DAGs in Airflow.
 
 
-## Procedures
+Procedures
  
-##step 1
+step 1
+
 Clone GitHub repositorium  w_workspace_data_dev with the command:
 
 `git clone w_workspace_data_dev`
 
-##step 2
+step 2
+
 - [ ] Modify DAG code or add another DAG.
 
 - [ ] Save your work and create git commit with commands:
@@ -273,10 +275,12 @@ git commit -m 'Change of Dag parameter'
 git push
 ```
 
-##step 3
+step 3
+
 Check on GitHub Actions tab in w_app_dev repositorium, if image was successfully build and pushed to GCP.
 
-##step 4
+step 4
+
 Go to Airflow web page and check your changes.
 
 # Update passwords in secret manager
