@@ -8,15 +8,15 @@
 
 # Overview
 
-Document contains description of controller application which is a CLI containerized app for Airee workspace.
-Repository of an application you can find [here](https://github.com/DsAirKube/airee-controller). Application is placed in a docker but inside is written in Python. All modules, classes, methods and functions are documented using docstrings with [Google convention](https://github.com/google/styleguide/blob/gh-pages/pyguide.md#38-comments-and-docstrings).
+Document contains description of controller application which is a CLI containerized app for Airee workspace management.
+Controller repository can be found [here](https://github.com/ds-stream/airee-controller). Application written in Python and containerized using Docker. All modules, classes, methods and functions are documented using docstrings with [Google convention](https://github.com/google/styleguide/blob/gh-pages/pyguide.md#38-comments-and-docstrings).
 
-In current version Controller creates only Airee Instance repositories on GitHub with proper configuration together with initial commits. These commits trigger initial CICD jobs of set-up whole Airee infrastructure and application.  
+In the current version Controller can create Airee instance repositories on GitHub with proper configuration together with initial commits. These commits trigger initial CI/CD jobs that set up whole Airee infrastructure and application.
 
 # Configuration
 
 Controller contains basic configuration with names of cookicutter templates repositories and logging configuration.
-Templates repositories need to be placed in GitHub organization where Airee instance/repositories will be placed.
+Template repositories need to be placed in GitHub organization where Airee instance/repositories will be placed.
 Configuration variables are in config.py file.
 
 Example configuration (default):
@@ -36,16 +36,16 @@ formatter = logging.Formatter('%(asctime)s - %(filename)s:%(lineno)s - %(funcNam
 ch.setFormatter(formatter)
 ```
 
-Templates names are positioned in 'template' dictionary with keys: infra, app and workspace_data.
+Template names are stored in 'template' dictionary with keys: infra, app and workspace_data.
 
-Logging level and format are defined in variables log_lvl and formatter. 
+Logging level and format are defined in variables log_lvl and formatter.
 
 # Application building
 
 Controller is a containerized application. Because of that, image needs to be built in the first step. Then image can be moved to container registry or just used from local machine. Image is built on Ubuntu OS with Python3 and all requirements libraries for application listed in requirements.txt file.
 
 Docker file with image definition is placed in root path of controller repository.
-Image can be built by command:
+Image can be built using command:
 
 ```sh
 docker build . -t controller
@@ -53,14 +53,14 @@ docker build . -t controller
 
 # Creation of Repositories
 
-The entrypoint python script of controller docker image contains instruction to create all three repositories app, infra and workspace data. Repositories are created in defined order:
+The entrypoint Python script of controller Docker image contains instruction to create all three repositories - app, infra and workspace data. Repositories are created in defined order:
 1. workspace data
 2. app
 3. infra
 
-All repositories are created using github python api (auth by PAT). Controller adds deploy key to empty repository. Deploy key is used to communicate with git repository by pygit2 framework. Every repository has also secret with PAT (provided to controller as a parameter) used by CICD jobs. Based on cookiecutter template and provided variables application files are pushed to repositories using deploy key.
-"app" repository has two additional steps. The first is adding deploy private key from "workspace data" as a secret and second is adding "workspace data" repository as a submodule to "app" repository. 
-After initial commits, initial CICD jobs on GitHub Actions are triggered.
+All repositories are created using GitGub Python API (auth by PAT). Controller adds deploy key to empty repository. Deploy key is used to communicate with git repository by pygit2 framework. Every repository has also secret with PAT (provided to controller as a parameter) used by CI/CD jobs. Repository templates are using [cookiecutter](https://cookiecutter.readthedocs.io/en/1.7.2/index.html#). Template is filled using provided variables and application files are pushed to repositories using deploy key.
+Application repository has two additional steps. The first is adding deploy private key from Workspace Data repository as a secret and second is adding Workspace Data repository as a submodule to Application repository.
+After initial commits, initial CI/CD jobs on GitHub Actions are triggered.
 
 ## Run application
 
@@ -91,7 +91,6 @@ PAT (Personal Access Token) should have at least listed access scope:
 Key and cert parameters can be omitted, than self-signed certs are created
 - domain and dsnzone
 These params can be provided only when key and cert are provided.
-
 
 Example command:
  ```sh
