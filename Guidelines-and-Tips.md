@@ -450,20 +450,22 @@ step 9
 
 Certificates are generated.
 
-#Airee pause infrastructure 
+# Airee pause infrastructure 
 
 Steps needed for pausing infrastructure if it is unused.
 
 Before you begin make sure that all DAGs are not in the running state and they are turned off. To turn off DAGs go to Airflow GUI and move all switches to OFF position.
 
-## Procedures
+Procedures
+
 In order to pause infrastructure you need to perform commits in two repositories:
 - [ ]  w_infra_dev 
 - [ ]  w_app_dev
 
 w - name of workspace
 
-##step 1
+step 1
+
 - Clone repositorium w_infra_dev with the command:
  
 
@@ -504,7 +506,7 @@ git add .
 git commit -m 'Decrease number of workers to 0'
 git push
 ```
-##step 2
+step 2
 
 - Clone repositorium w_app_dev with the command:
 
@@ -542,11 +544,13 @@ git commit -m 'Decrease number of replicas to 0'
 git push
 ```
 
-##step 4
+step 4
+
 Go to GitHub and check Actions tab for both repositories.
 When workflows in Actions tab are finished check changes on GCP cluster.
 
-##step 5
+step 5
+
 Login to GCP.
 Go to Kubernetes Cluster.
 Check your cluster if all changes to workloads are applied.
