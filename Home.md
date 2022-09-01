@@ -29,4 +29,5 @@ You are heavy Airflow user, you have your own plugins and operators, you need ta
 When you work in data driven organization and you need more and more reports and analysis to be delivered each day at exact hour, you can use Airee as a platform for provisioning Airflow instances in a unified way.
 Airee delivers ready to use Terraform recipes for Kubernetes Custer deployment and prepared CI/CD definitions for GitHub Action.
 
-
+# Roadmap
+![](https://github.com/ds-stream/Airee-docs/blob/main/Wiki_images/roadmap.PNG)
