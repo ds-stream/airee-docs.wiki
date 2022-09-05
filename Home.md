@@ -13,7 +13,7 @@ Airee covers the entire process, from design and installation, to Airflow implem
 - Airee provides local Airflow environment for development purposes.
 - Solution is transparent, users are granted access to GitHub code for infrastructure, application and DAGs templates.
 - Airee supports various Airflow executors including CeleryExecutor, KubernetesExecutor and CeleryKubernetesExecutor.
-- Platform takes into account cloud cost-effectivnes and provides option to pause infrastructure if it is unused.
+- Platform takes into account cloud cost-effectiveness and provides option to pause infrastructure if it is unused.
 - Airee is an open-sourced project, users can develop customization suited for their business case.
 - Platform is created and maintained by DSStream, team of over 100 experienced engineers working with people from Fortune 500 companies
 
