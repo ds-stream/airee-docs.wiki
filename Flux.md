@@ -11,16 +11,16 @@
 
 Document contains description of how [Flux](https://fluxcd.io) is used and configured in Airee project.
 
-Flux is a GitOps tool for keeping kubernetes cluster in sync with configuration placed in git repository and automating updates.
+Flux is a GitOps tool for keeping Kubernetes cluster in sync with configuration placed in git repository and automating updates.
 Airee uses two features of Flux:
 - Scan images repository (GCR) for updates of Airee images - [image-reflector-controller and image-automation-controller](https://fluxcd.io/docs/components/image/)
-- Keeping up-to-date configuration on k8s according to git repository - [Source controller](https://fluxcd.io/docs/components/source/) and [Kustomize controller](https://fluxcd.io/docs/components/kustomize/)
+- Keeping up-to-date configuration on K8s according to git repository - [Source controller](https://fluxcd.io/docs/components/source/) and [Kustomize controller](https://fluxcd.io/docs/components/kustomize/)
 
-Flux application installs and updates Airee instance on k8s cluster.
+Flux application installs and updates Airee instance on K8s cluster.
 
 # Bootstrap
 
-Bootstrap is a process of installing Flux components. Airee uses [Terraform provider](https://registry.terraform.io/providers/fluxcd/flux/latest/docs) to bootstrap Flux on new clusters. 
+Bootstrap is a process of installing Flux components. Airee uses [Terraform provider](https://registry.Terraform.io/providers/fluxcd/flux/latest/docs) to bootstrap Flux on new clusters. 
 
 Terraform code part with Flux bootstrap part:
 ```tf
@@ -218,16 +218,16 @@ resource "github_repository_deploy_key" "flux" {
 }
 ```
 
-At the beginning, workload identity service account is created and configured. Workload identity account is used to gather google account token. In turn, token is used by Flux to authenticate in GCR. This method is most secured and recommended by Flux, documented [here](https://fluxcd.io/docs/guides/cron-job-image-auth/#using-access-token-short-lived). Because lifetime of Token is 60 min, k8s cronjob is set to renew it (described later). Unfortunately first ran can not be predicted. That is why terraform script contains also initial token generation and put it in dedicated secret (resource types google_service_account_access_token and kubernetes_secret).
+At the beginning, Workload Identity Service Account is created and configured. Workload Identity account is used to gather Google Account token. In turn, token is used by Flux to authenticate in GCR. This method is most secured and recommended by Flux, documented [here](https://fluxcd.io/docs/guides/cron-job-image-auth/#using-access-token-short-lived). Because lifetime of Token is 60 min, K8s cronjob is set to renew it (described later). Unfortunately first ran cannot be predicted. That is why Terraform script contains also initial token generation and putting it in dedicated secret (resource types google_service_account_access_token and kubernetes_secret).
 
-Next step is preparation of flux bootstrap manifest files (resource type flux_install) and reconciliation configuration manifest files (resource type flux_sync). These files are next installed on k8s cluster.
-In many cases flux installs manifest files which are placed separately from core application files. Airee places them together in "app" repository. 
+Next step is preparation of flux bootstrap manifest files (resource type flux_install) and reconciliation configuration manifest files (resource type flux_sync). These files are next installed on K8s cluster.
+In many cases flux installs manifest files which are placed separately from core application files. Airee places them together in Application repository.
 
-After Flux is installed on k8s, all manifest files have to be moved to "app" git repository. It is made by GitHub provider and authorized using PAT provided to controller application. Flux also needs access to this repository to make reconciliation. That is why key pair using "ECDSA" algorithm is created (resource tls_private_key). It is provided to k8s as a secret for Flux and to GitHub by creating deploy key with write access.  
+After Flux is installed on K8s, all manifest files have to be moved to Application git repository. It is made by GitHub provider and authorized using PAT provided to controller application. Flux also needs access to this repository to make reconciliation. That is why key pair using "ECDSA" algorithm is created (resource tls_private_key). It is provided to K8s as a secret for Flux and to GitHub by creating deploy key with write access.  
 
 # Configuration
 
-During bootstrap process in terraform script, reconciling path on "app" repository is provided. It is pointed to folder /flux/.
+During bootstrap process in Terraform script, reconciling path on Application repository is provided. It is pointed to folder /flux/.
 In this folder all manifest flies with flux configuration are placed :
 - airee-autoupdate.yaml
 contains configuration with autoupdate images if change in GCR will be detected by Flux. More information in [Image Automation](#image-automation)
@@ -246,7 +246,7 @@ contains configuration for Flux Source controller. More information in [Source a
 
 Source Controller provides a common interface for artifacts acquisition from git repository. In our case it is the same repository where manifest is placed. As was mentioned before, flux install/configuration files can be places separately from application repository. Configuration manifest file is placed in /flux/airee-source.yaml. Scanning interval for checking changes is set to 30 second.
 
-Kustomize Controller is responsible for running continuous delivery pipelines for infrastructure and workloads defined with Kubernetes manifests and assembled with Kustomize. Configuration manifest file is placed in /flux/airee-kustomization.yaml. Kustomization Controler is configured to reconciling kustomization file /yamls/kustomization.yaml in "app" repository which contains definition of all Airee application component.
+Kustomize Controller is responsible for running continuous delivery pipelines for infrastructure and workloads defined with Kubernetes manifests and assembled with Kustomize. Configuration manifest file is placed in /flux/airee-kustomization.yaml. Kustomization Controler is configured to reconciling kustomization file /yamls/kustomization.yaml in Application repository which contains definition of all Airee application components.
 
 # Image Automation
 
@@ -254,15 +254,15 @@ Airee uses Flux image automation features in two ways:
 - Scanning GCR repository for images update
 - Updating kustomization manifest file in git repository when image has been updated.
 
-Image scanning configuration file is placed in /flux/airee-image-scaning.yaml. It contains information which GCR will be scanned and how often. It also holds credential details. Access to GCR is provided by google access token stored in docker-registry k8s secret. Because token lifetime is only 60 min, there is dedicated k8s CronJob to renew it every 45 minutes. Manifest file of CronJob is placed in /flux/airee-gcr-sync.yaml. It uses workload identity feature of GKE to get token. This method of access is described [here](https://fluxcd.io/docs/guides/cron-job-image-auth/#using-access-token-short-lived).
+Image scanning configuration file is placed in /flux/airee-image-scaning.yaml. It contains information which GCR will be scanned and how often. It also holds credential details. Access to GCR is provided by google access token stored in docker-registry K8s secret. Because token lifetime is only 60 min, there is dedicated K8s CronJob to renew it every 45 minutes. Manifest file of CronJob is placed in /flux/airee-gcr-sync.yaml. It uses Workload Identity feature of GKE to get token. This method of access is described [here](https://fluxcd.io/docs/guides/cron-job-image-auth/#using-access-token-short-lived).
 
 When new image appears after scanning, image autoupdate comes in. Image autoupdate is defined in /flux/airee-autoupdate.yaml manifest file. This component works together with image policy which is defined in /flux/airee-image-policy.yaml.
-In image autoupdate we set what repository and path had to be updated - in our case "app" repository and path /yamls/. There is also information about commit details - commiter info and message.
-In other hand, in image policy we decide which image from GCR will be chosen. In Ariee we tag images using pattern "{type}-{timestamp}", where type is "web" or "worker" and timestap is in format "YYYYmmDDhhMMssZ" (eg. worker-20220622095000Z). Image is tagged with "worker" type when changes come from "workspace_data" repository and only "worker" pods needs to be updated. If image is tagged with "web" type, change comes from "app" repository and all pods need to be updated. Thanks to {timestamp} the newest image is taken. Base on this, tag proper image in kustomization file is updated.
+In image autoupdate we set what repository and path had to be updated - in our case Application repository and path /yamls/. There is also information about commit details - commiter info and message.
+On the other hand, in image policy we decide which image from GCR will be chosen. In Airee we tag images using pattern "{type}-{timestamp}", where type is "web" or "worker" and timestamp is in format "YYYYmmDDhhMMssZ" (eg. worker-20220622095000Z). Image is tagged with "worker" type when changes come from "workspace_data" repository and only "worker" pods needs to be updated. If image is tagged with "web" type, change comes from Application repository and all pods need to be updated. Thanks to {timestamp} the newest image is taken. Base on this, tag proper image in kustomization file is updated.
 These polices are passed to kustomization file using dedicated "markers": '{"$imagepolicy": "<policy-namespace>:<policy-name>"}' placed as a comment in proper line.
 Example of kustomization file:
 ```yaml
-apiVersion: kustomize.config.k8s.io/v1beta1
+apiVersion: kustomize.config.K8s.io/v1beta1
 kind: Kustomization
 resources:
   - airflow_nfsserver_deployment.yaml
@@ -282,3 +282,4 @@ images:
     newName: gcr.io/ariee-nonexisting-sandbox/airee-worksapce # {"$imagepolicy": "flux-system:web-policy:name"}
     newTag: web-20220810223800Z # {"$imagepolicy": "flux-system:web-policy:tag"}
 ```
+
