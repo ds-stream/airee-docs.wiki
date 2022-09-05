@@ -48,7 +48,7 @@ This workflow runs whenever changes are made to the dags directory. The main tas
 # Infra repo
 There are three workflows in this repository that are responsible for proper start and destruction of the infrastructure.
 
-##trigger_build_image.yaml
+## trigger_build_image.yaml
 This workflow is responsible for deciding whether the infrastructure is going to be up and running or destroyed. If the status.json file is selected "up", the workflow that starts the infrastructure defined in the cicdsetup.yaml file will be called. If the status.json file is "down", the destroy procedure defined in the cicddestroy.yaml file will be called.
 
 ## cicdsetup.yaml
