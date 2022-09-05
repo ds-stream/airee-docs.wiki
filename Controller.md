@@ -13,6 +13,7 @@ Repository of an application you can find [here](https://github.com/DsAirKube/ai
 
 In current version Controller creates only Airee Instance repositories on GitHub with proper configuration together with initial commits. These commits trigger initial CICD jobs of set-up whole Airee infrastructure and application.  
 
+
 # Configuration
 
 Controller contains basic configuration with names of cookicutter templates repositories and logging configuration.
