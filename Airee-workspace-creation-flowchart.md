@@ -25,13 +25,14 @@ To give you the best understanding of the whole Airee infrastructure let's take 
    - Service Account Token Creator
    - Storage Admin
  - you can set up runner using below instruction
-   - <LINK TO OUR GHAR INSTRUCTION>
+   - LINK TO OUR GHAR INSTRUCTION
  - GitHub repository templates
  - GitHub Personal Access Token with below permissions:
    - repo:*
    - workflow
    - admin:public_key
  - Docker CLI
+
 
 # Repositories creation
 
