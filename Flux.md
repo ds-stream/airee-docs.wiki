@@ -9,7 +9,7 @@
 
 # Overview
 
-Document contain description of how [Flux](https://fluxcd.io) is used and configured in Airee project.
+Document contains description of how [Flux](https://fluxcd.io) is used and configured in Airee project.
 
 Flux is a GitOps tool for keeping kubernetes cluster in sync with configuration placed in git repository and automating updates.
 Airee uses two features of Flux:
