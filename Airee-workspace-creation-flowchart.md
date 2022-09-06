@@ -25,7 +25,7 @@ To give you the best understanding of the whole Airee infrastructure let's take 
    - Service Account Token Creator
    - Storage Admin
  - you can set up runner using below instruction
-   - LINK TO OUR GHAR INSTRUCTION
+   - https://github.com/ds-stream/runner-container/blob/gcp-runner/README.md
  - GitHub repository templates
  - GitHub Personal Access Token with below permissions:
    - repo:*
