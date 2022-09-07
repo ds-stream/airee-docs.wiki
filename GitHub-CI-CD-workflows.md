@@ -39,17 +39,18 @@ Once launched, the following steps are performed:
 
 After the image is build and pushed to GCR, it will be applied only to the worker's pod, so that there will be no downtime in the Airflow UI.
 
-# Workspace repo - THIS NOT REFLECTS WHAT IS STORED IN THE WORKSPACE REPO
+# Workspace repo
 There is one workflow file here.
 
-## trigger_build_image.yaml
-This workflow runs whenever changes are made to the dags directory. The main task of this workflow is to trigger image building. Upon detection of changes, a workflow called build_image_worker.yaml is started building the image that is in the repo app.
+## add_dags.yaml
+This workflow runs whenever changes are made to the dags directory. The content of the file varies depending on the way the dags are updated. When upgrading dags with image build, the main task of this workflow is to trigger image building. Upon detection of changes, a workflow called build_image_worker.yaml is started building the image that is in the repo app.
+When upgrading via NFS, it checks to see which files have changed. These files are listed and then sent to the NFS server.
 
-# Infra repo - DESCRIBE PAUSE
-There are three workflows in this repository that are responsible for proper start and destruction of the infrastructure.
+# Infra repo
+There are four workflows in this repository that are responsible for proper start, pause and destruction of the infrastructure.
 
-## trigger_build_image.yaml
-This workflow is responsible for deciding whether the infrastructure is going to be up and running or destroyed. If the status.json file is selected "up", the workflow that starts the infrastructure defined in the cicdsetup.yaml file will be called. If the status.json file is "down", the destroy procedure defined in the cicddestroy.yaml file will be called.
+## temp_controller.yaml
+This workflow is responsible for deciding whether the infrastructure is going to be up and running, paused or destroyed. If the status.json file is selected "up", the workflow that starts the infrastructure defined in the cicdsetup.yaml file will be called. If the status.json file is "down", the destroy procedure defined in the cicddestroy.yaml file will be called. If the status.json file is "pause", workers disabled procedure defined in cicdpause.yaml will be called.
 
 ## cicdsetup.yaml
 When this workflow is triggered, the infrastructure will begin start.
@@ -59,6 +60,14 @@ Steps that will be performed:
 - download the credentials to connect to the cluster
 - checking if Airflow started correctly
 - displaying the ip address for the Airflow application
+
+## cicdpause.yaml
+When this workflow is triggered, running workers will start to shut down.
+Steps that will be performed:
+- copying the app repository, making changes to the deployment worker file and pushing the changes
+- finding the line in the variables.tf file responsible for the number of nodes.
+- changing the number of nodes to 0 and keeping the old value
+- making changes to the cluster, starting terraform
 
 ## cicddestroy.yaml
 When this workflow is triggered, infrastructure destruction begins.
