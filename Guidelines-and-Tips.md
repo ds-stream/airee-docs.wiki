@@ -458,9 +458,8 @@ Before you begin make sure that all DAGs are not in the running state and they a
 
 Procedures
 
-In order to pause infrastructure you need to perform commits in two repositories:
+In order to pause infrastructure you need to perform commit in repository:
 - [ ]  w_infra_dev 
-- [ ]  w_app_dev
 
 w - name of workspace
 
@@ -472,84 +471,34 @@ step 1
   `git clone repo w_infra_dev`
 
 
-- Go to service file and edit variables.tf
+- Go to and edit the status.json file.
 
 change from:
 ```
-variable "worker_nodepool" {
-  type = map(any)
-  default = {
-    name         = "worker"
-    taint        = "worker"
-    node_count   = 1
-    machine_type = "custom-4-8192"
-    
-  }
+{
+  "status": "up"
+}
 ```
 to:
 ```
-variable "worker_nodepool" {
-  type = map(any)
-  default = {
-    name         = "worker"
-    taint        = "worker"
-    node_count   = 0
-    machine_type = "custom-4-8192"
-    
-  }
+{
+  "status": "pause"
+}
 ```
 - Save your changes and create a commit with commands:
 
 ```
 
-git add .
-git commit -m 'Decrease number of workers to 0'
+git add status.json
+git commit -m 'Suspend the infrastructure'
 git push
 ```
 step 2
 
-- Clone repositorium w_app_dev with the command:
-
-
-  `git clone repo w_app_dev`
-
-
-- Go to yamles file and edit airflow_worker_deployment.yaml
-
-change from:
-```
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  namespace: airflow
-  name: worker-deployment
-spec:
-  replicas: 2
-```
-to:
-```apiVersion: apps/v1
-kind: Deployment
-metadata:
-  namespace: airflow
-  name: worker-deployment
-spec:
-  replicas: 0
-```
-- Save you changes and create commit with commands:
-
-```
-git pull
-git add .
-git commit -m 'Decrease number of replicas to 0'
-git push
-```
-
-step 3
-
-Go to GitHub and check Actions tab for both repositories.
+Go to GitHub and check Actions tab.
 When workflows in Actions tab are finished check changes on GCP cluster.
 
-step 4
+step 3
 
 Login to GCP.
 Go to Kubernetes Cluster.
