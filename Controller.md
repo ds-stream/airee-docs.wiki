@@ -80,7 +80,8 @@ List of parameters to run application:
 - -c CERT, --cert CERT | certificate needed for SSL/TLS in Airflow Webserver  
 - -d DOMAIN, --domain DOMAIN | name of domain in GCP Project  
 - -z DNSZONE, --dnszone DNSZONE | name of dns-zone service in GCP Project  
-
+- -n NFSDAGS, --nfsdags NFSDAGS {yes, no} | Flag if DAGs will be keeped on NFS, otherwise DAGs will be in image - default='yes'  
+  
 Additional comments to some of parameters:
 - token
 PAT (Personal Access Token) should have at least listed access scope:
