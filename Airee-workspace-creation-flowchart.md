@@ -83,7 +83,7 @@ The whole process takes several minutes and end up with the infrastructure workf
 ## DAGs kept on NFS
 
 This is a default way to holds dags. During application instalation on k8s we create PV and PVC for dags with size 1GB.
-All Airee PODs have volume mounted under /opt/airflow/airflow_logs.
+All Airee PODs have volume mounted under /opt/airflow/airflow_dags.
 Every time DAG file is added/modified/removed in workspace_data, [add_dags.yaml](https://github.com/ds-stream/Airee-docs/wiki/GitHub-CI-CD-workflows#add_dagsyaml) is called that updates it on NFS.  
 
 ## DAGs mounted into image
