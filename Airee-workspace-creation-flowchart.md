@@ -5,6 +5,7 @@
 - [Repositories creation](#Repositories-creation)
 - [Infrastructure deployment](#Infrastructure-deployment)
 - [Application deployment](#Application-deployment)
+- [DAG update](#DAG-update)
 
 # Overview
 
@@ -76,3 +77,17 @@ After successful verification of Airflow Webserver's health workflow finishes.
 Process is triggered by the push to the `main` branch in the application repository (<span style="color: pink">**pink**</span> arrow in the flowchart). Deployment definition is stored as GitHub Workflow and generated with the repository from the template. GitHub Actions runs the workflow code in the GitHub Actions self-hosted runner (<span style="color: green">**green**</span> arrow in the flowchart) prepared as a prerequisite. The main job of the workflow is to prepare an image for the application components and deploy it to the Google Container Registry (<span style="color: violet">**violet**</span> arrow in the flowchart from the runner to the GCR). Besides that workflow injects dynamically to the image Secrets needed for communication with the Airflow Webserver and the Cloud SQL database. Content of the Workspace Data repository is also included in the image, so that Airee components can reference Airflow configuration and DAGs. Flux instance deployed in the infrastructure part waits for the image to be present in the GCR and then deploys Kubernetes application manifests. stored in the application repository.
 
 The whole process takes several minutes and end up with the infrastructure workflow returning healthy Webserver reference.
+
+# DAG update
+
+## DAGs kept on NFS
+
+This is a default way to holds dags. During application instalation on k8s we create PV and PVC for dags with size 1GB.
+All Airee PODs have volume mounted under /opt/airflow/airflow_logs.
+Every time DAG file is added/modified/removed in workspace_data, [add_dags.yaml](https://github.com/ds-stream/Airee-docs/wiki/GitHub-CI-CD-workflows#add_dagsyaml) is called that updates it on NFS.  
+
+## DAGs mounted into image
+
+Optionally we can mount DAGs files into docker application image.
+This option can reduce network traffic (DAGs are scanned regularly), but every time DAG is changed scheduler and worker pods need to be restarted - because of changed image.
+[add_dags.yaml](https://github.com/ds-stream/Airee-docs/wiki/GitHub-CI-CD-workflows#add_dagsyaml) is called to rebuild image which is trigger [build_image_worker.yaml](https://github.com/ds-stream/Airee-docs/wiki/GitHub-CI-CD-workflows#build_image_workeryaml)
