@@ -90,4 +90,4 @@ Every time DAG file is added/modified/removed in workspace_data, [add_dags.yaml]
 
 Optionally we can mount DAGs files into docker application image.
 This option can reduce network traffic (DAGs are scanned regularly), but every time DAG is changed scheduler and worker pods need to be restarted - because of changed image.
-[add_dags.yaml](https://github.com/ds-stream/Airee-docs/wiki/GitHub-CI-CD-workflows#add_dagsyaml) is called to rebuild image which is trigger [build_image_worker.yaml](https://github.com/ds-stream/Airee-docs/wiki/GitHub-CI-CD-workflows#build_image_workeryaml)
+[add_dags.yaml](https://github.com/ds-stream/Airee-docs/wiki/GitHub-CI-CD-workflows#add_dagsyaml) is called to rebuild image which trigger [build_image_worker.yaml](https://github.com/ds-stream/Airee-docs/wiki/GitHub-CI-CD-workflows#build_image_workeryaml)
