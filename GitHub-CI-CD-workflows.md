@@ -43,7 +43,7 @@ After the image is build and pushed to GCR, it will be applied only to the worke
 There is one workflow file here.
 
 ## add_dags.yaml
-This workflow runs whenever changes are made to the dags directory. The content of the file varies depending on the way the dags are updated. When upgrading dags with image build, the main task of this workflow is to trigger image building. Upon detection of changes, a workflow called build_image_worker.yaml is started building the image that is in the repo app.
+This workflow runs whenever changes are made to the dags directory. The content of the file varies depending on the way the dags are updated ([more info here](https://github.com/ds-stream/Airee-docs/wiki/Airee-workspace-creation-flowchart#dag-update)). When upgrading dags with image build, the main task of this workflow is to trigger image building. Upon detection of changes, a workflow called build_image_worker.yaml is started building the image that is in the repo app.
 When upgrading via NFS, it checks to see which files have changed. These files are listed and then sent to the NFS server.
 
 # Infra repo
