@@ -76,7 +76,7 @@ Directory contains [Flux](https://fluxcd.io/) configuration files. List of yamls
 - airee-kustomization.yaml
 - airee-source.yaml
 
-Flux documentation here.
+Flux documentation [here](https://github.com/ds-stream/Airee-docs/wiki/Flux).
 
 # [Workspace repo](https://github.com/DsAirKube/template_workspace_data_dev)
 This repository stores DAG’s files that are used in airflow image build.  There is also **.github/workflows** directory that stores github workflow files. Description [here](https://dev.azure.com/AirKube/AirKube/_wiki/wikis/AirKube.wiki/77/GitHub-CI-CD-workflows).
