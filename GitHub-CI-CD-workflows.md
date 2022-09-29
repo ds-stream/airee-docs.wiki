@@ -11,7 +11,7 @@
   - [cicdsetup.yaml](#cicdsetupyaml)
   - [cicddestroy.yaml](#cicddestroyyaml)
 # Overview
-In order to automate deployment and changes to Airflow instances Airee provides automated CI/CD leveraging GitHub Actions. Each of three repositories have own CI/CD process generated from template repositories. A preview of the completed tasks can be found in the Action tab. The files responsible for executing tasks are always located in .github / workflows.
+In order to automate deployment and changes to Airflow instances Airee provides automated CI/CD leveraging GitHub Actions. Each of three repositories have own CI/CD process generated from template repositories. A preview of the completed tasks can be found in the Action tab. The files responsible for executing tasks are always located in .github/workflows.
 
 # App repo
 There are two workflows in the Application repository. They define how the images are to be built.
