@@ -21,7 +21,7 @@ Repos structure is shown below:
 - Infra repo contains terraform files with components required to build whole infrastructure and configure Kubernetes Cluster.
 - Workspace repo contains DAG files.
 
-Each of these repos are templated by (cookiecutter)[https://cookiecutter.readthedocs.io/en/stable/]. Therefore in every repo there is cookiecutter.json file. This file defines the values that are used to fill in wildcards.
+Each of these repos are templated by [cookiecutter](https://cookiecutter.readthedocs.io/en/stable/). Therefore in every repo there is cookiecutter.json file. This file defines the values that are used to fill in wildcards.
 
 # [App repo](https://github.com/DsAirKube/template_app_dev)
 App repo stores Airflow yaml files to get Airflow alive. Here is [Flux](https://fluxcd.io/) also, which is application to compare Kubernetes yamls state with github repository and apply changes to the Cluster.
