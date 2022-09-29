@@ -59,7 +59,7 @@ The entrypoint Python script of controller Docker image contains instruction to 
 2. app
 3. infra
 
-All repositories are created using GitGub Python API (auth by PAT). Controller adds deploy key to empty repository. Deploy key is used to communicate with git repository by pygit2 framework. Every repository has also secret with PAT (provided to controller as a parameter) used by CI/CD jobs. Repository templates are using [cookiecutter](https://cookiecutter.readthedocs.io/en/1.7.2/index.html#). Template is filled using provided variables and application files are pushed to repositories using deploy key.
+All repositories are created using GitHub Python API (auth by PAT). Controller adds deploy key to empty repository. Deploy key is used to communicate with git repository by pygit2 framework. Every repository has also secret with PAT (provided to controller as a parameter) used by CI/CD jobs. Repository templates are using [cookiecutter](https://cookiecutter.readthedocs.io/en/1.7.2/index.html#). Template is filled using provided variables and application files are pushed to repositories using deploy key.
 Application repository has two additional steps. The first is adding deploy private key from Workspace Data repository as a secret and second is adding Workspace Data repository as a submodule to Application repository.
 After initial commits, initial CI/CD jobs on GitHub Actions are triggered.
 
