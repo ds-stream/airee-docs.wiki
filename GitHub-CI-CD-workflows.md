@@ -21,7 +21,7 @@ This workflow runs when the infrastructure is created and whenever files in the 
 Once launched, the following steps are performed:
 - authorization for Google Container Registry
 - definition of timestamp in YYYYmmddHHMM format
-- downloading the current dags from the Workspace Data repository
+- downloading the current DAGs from the Workspace Data repository
 - checking if secrets in Google Secret Manager are already available
 - creating key and certificates files
 - building and pushing an image tagged with the web prefix and timestamp
