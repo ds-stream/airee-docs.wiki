@@ -20,8 +20,8 @@ Steps needed for automated creation single instance of Airflow.
 Requirements
 - git - command line tool
 - github.com  account
-- permissions for https://github.com/DsAirKube  organization
 - GitHub personal access token (PAT)
+- Google Cloud Platform account
 - docker
 
 Procedures
@@ -29,9 +29,9 @@ Procedures
 step 1
 - Clone GitHub repositorium from:
  
-  https://github.com/DsAirKube/airee-controller 
+  https://github.com/ds-stream/airee-controller 
 - Go to:
- https://github.com/DsAirKube/airee-controller/blob/master/README.md and follow instructions in README.md file
+ https://github.com/ds-stream/airee-controller/blob/master/README.md and follow instructions in README.md file
 
 step 2
 
@@ -45,7 +45,7 @@ When workflows in infra and app repositories are marked as done you can go to GC
 
 step 3
 
-- Log into https://console.cloud.google.com/home/dashboard?project=dsstream-airflowk8s 
+- Log into https://console.cloud.google.com/home/dashboard
 - Go to GKE Cluster Product
 - Choose your infrastructure: airflow-cluster-test123
 
