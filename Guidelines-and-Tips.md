@@ -207,7 +207,7 @@ step 5
 
 Login to GCP.
 Go to Kubernetes Cluster.
-Check your cluster if all changes to workloads are applied.
+Check your cluster, if all changes to workloads has been applied.
 
 # Airee workspace destroy
 
@@ -292,7 +292,7 @@ Procedures
 step 1
 
 - On GCP from Google Cloud Console go to Security and then to your Secret Manager https://console.cloud.google.com/security/secret-manager
-- Choose Secret where your password is kept.
+- Choose Secret where your password is being kept.
 - Press New Version tab and input new secret value or import it directly from the file. 
 - Check the box 'Disable all past versions'.
 - Press Add New Version.
