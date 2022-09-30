@@ -228,7 +228,7 @@ After Flux is installed on K8s, all manifest files have to be moved to Applicati
 # Configuration
 
 During bootstrap process in Terraform script, reconciling path on Application repository is provided. It is pointed to folder /flux/.
-In this folder all manifest flies with flux configuration are placed :
+In this folder all manifest flies with Flux configuration are placed :
 - airee-autoupdate.yaml  
 contains configuration with autoupdate images if change in GCR will be detected by Flux. More information in [Image Automation](#image-automation)
 - airee-gcr-sync.yaml  
