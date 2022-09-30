@@ -15,16 +15,16 @@ It covers useful tips how to deal with other topics like secret management.
 
 # Airee workspace create
 
-Steps needed for automated creation single instance of Airflow.
+Steps needed for automated creation of single instance of Airflow.
 
-Requirements
+Requirements:
 - git - command line tool
 - github.com  account
 - GitHub personal access token (PAT)
 - Google Cloud Platform account
-- docker
+- Docker
 
-Procedures
+Procedures:
 
 step 1
 - Clone GitHub repositorium from:
@@ -277,7 +277,7 @@ git push
 
 step 3
 
-Check on GitHub Actions tab in w_app_dev repositorium, if image was successfully build and pushed to GCP.
+Check on GitHub Actions tab in w_app_dev repositorium, if image was successfully built and pushed to GCP.
 
 step 4
 
