@@ -201,7 +201,7 @@ git push
 step 4
 
 Go to GitHub and check Actions tab for both repositories.
-When workflows in Actions tab are finished check changes on GCP cluster.
+When workflows in Actions tab are finished, check changes on GCP cluster.
 
 step 5
 
