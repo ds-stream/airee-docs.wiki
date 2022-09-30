@@ -16,7 +16,7 @@ The default driver specified in dockerfile is postgresql+psycopg2://
 
 
 # [prefix]-admin_password
-Under this secret, there is the admin password to log into the Airflow application. It is generated automatically. It consists of 10 characters. Lowercase and uppercase letters, numbers and special characters.
+Under this secret there is the admin password to log into the Airflow application. It is generated automatically. It consists of 10 characters. Lowercase and uppercase letters, numbers and special characters.
 
 # [prefix]-fernet_key
 There is fernet_key under this secret. It is generated automatically. It consists of 45 characters. Lowercase and uppercase letters, numbers and special characters.
