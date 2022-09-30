@@ -43,7 +43,7 @@ Logging level and format are defined in variables log_lvl and formatter.
 
 # Application building
 
-Controller is a containerized application. Because of that, image needs to be built in the first step. Then image can be moved to the container registry or just used from local machine. Image is built on Ubuntu OS with Python3 and all requirements libraries for application listed in requirements.txt file.
+Controller is a containerized application. Because of that, image needs to be built in the first step. Then image can be moved to the container registry or just used from local machine. Image is built on Ubuntu OS with Python3 and all requirements libraries for application are listed in requirements.txt file.
 
 Docker file with image definition is placed in root path of controller repository.
 Image can be built using command:
