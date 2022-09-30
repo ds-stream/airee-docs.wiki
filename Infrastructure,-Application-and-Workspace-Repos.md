@@ -17,24 +17,24 @@
 There are three types of repositories: **app, infra, workspace**. 
 Repos structure is shown below:
 ![](https://github.com/ds-stream/Airee-docs/blob/main/Wiki_images/Airee%20repositories%20structure.png)
-- App repo contains Airflow yaml files ,Flux configuration, Dockerfile used to build Airflow image and gcp_main.sh script that apply Kubernetes yamls.
-- Infra repo contains terraform files with components required to build whole infrastructure and configure Kubernetes Cluster.
+- App repo contains Airflow yaml files ,Flux configuration, Dockerfile used to build Airflow image and gcp_main.sh script, that applies Kubernetes yamls.
+- Infra repo contains Terraform files with components required to build whole infrastructure and to configure Kubernetes Cluster.
 - Workspace repo contains DAG files.
 
-Each of these repos are templated by [cookiecutter](https://cookiecutter.readthedocs.io/en/stable/). Therefore in every repo there is cookiecutter.json file. This file defines the values that are used to fill in wildcards.
+Each of these repos are templated by [cookiecutter](https://cookiecutter.readthedocs.io/en/stable/). Therefore in every repo there is cookiecutter.json file. This file defines the values, that are used to fill in wildcards.
 
 # [App repo](https://github.com/DsAirKube/template_app_dev)
-App repo stores Airflow yaml files to get Airflow alive. Here is [Flux](https://fluxcd.io/) also, which is application to compare Kubernetes yamls state with github repository and apply changes to the Cluster.
+App repo stores Airflow yaml files to get Airflow alive. There is [Flux](https://fluxcd.io/) also, which is application to compare Kubernetes yamls state with GitHub repository and to apply changes to the Cluster.
 
-Resposnible for applying yamls to the Cluster is **.github/workflows**. It stores github workflow files. Description [here](https://dev.azure.com/AirKube/AirKube/_wiki/wikis/AirKube.wiki/77/GitHub-CI-CD-workflows).
+Responsible for applying yamls to the Cluster is **.github/workflows**. It stores GitHub workflow files. Description [here](https://dev.azure.com/AirKube/AirKube/_wiki/wikis/AirKube.wiki/77/GitHub-CI-CD-workflows).
  
 ## app/
-app folder contains two files:  **airflow.cfg** and **requirements.txt**.
-**airflow.cfg** is a configuration file that stores the Airflow configuration like paths, dag concurrency, backend links etc. 
-**requirements.txt** stores additional packages that will be install during Dockerfile execution. It can be blank.
+App folder contains two files:  **airflow.cfg** and **requirements.txt**.
+**airflow.cfg** is a configuration file, that stores the Airflow configuration like paths, DAG concurrency, backend links etc. 
+**requirements.txt** stores additional packages, that will be install during Dockerfile execution. It can be blank.
 
 ## yamles/
-yamles folder contains kubernetes manifests that’s bring Airflow to live. List of yamls: 
+yamles folder contains Kubernetes manifests that bringS Airflow to live. List of yamls: 
 
 - airflow_nfs_pvc.yaml
    Create pvc for NFS disk.
