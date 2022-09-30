@@ -46,13 +46,13 @@ Infrastructure deployment process is responsible for setting up all GCP componen
 - GCP Secrets
   - certificates and keys used in SSL/TLS communication
   - PostgreSQL Cloud SQL connection string
-  - <anything more?>
+  - Airflow admin password
 
 Process is triggered by the push to the `main` branch in the infrastructure repository (<span style="color: pink">**pink**</span> arrow in the flowchart). Deployment definition is stored as GitHub Workflow and generated with the repository from the template. GitHub Actions runs the workflow code in the GitHub Actions self-hosted runner (<span style="color: green">**green**</span> arrow in the flowchart) prepared as a prerequisite. Workflow consist of below steps (most important):
-- trigger application image build workflow in application repository
+- triggering application image build workflow in application repository
     - this action is triggered to speed up deployment
-- run infrastructure provisioning
-- check health and output Airflow Webserver name/ip
+- running infrastructure provisioning
+- checking health and output Airflow Webserver name/IP
 
 Infrastructure deployment is conducted by the [Terraform](https://www.terraform.io/)(<span style="color: blue">**blue**</span> arrows in the flowchart), which is responsible for provisioning below GCP components:
 - Google Cloud Storage
