@@ -41,7 +41,7 @@ Go to GitHub account and check 3 new repositories:
 - [ ] test123_workspace_data_dev
 
 In Actions tab you can check the progress of environment creation.
-When workflows in infra and app repositories are marked as done you can go to GCP environment.
+When workflows in infra and app repositories are marked as done, you can go to GCP environment.
 
 step 3
 
