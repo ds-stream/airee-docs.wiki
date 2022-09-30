@@ -308,7 +308,7 @@ w-name of workspace
 
 # Register domain in GCP and generate certificates
 
-Steps needed to register domain in GCP and for generating SSL certificates. 
+Steps needed to register domain in GCP and to generate SSL certificates. 
 
 Procedures
 
@@ -416,7 +416,7 @@ rm ./Certs/extensions.ext
 rm ./Certs/private.key
 ```
 
-If you want to add IP to the certificate modify the extensions.ext file by adding a new line with your IP. (IP.1 = 0.0.0.0).
+If you want to add IP to the certificate, modify the extensions.ext file by adding a new line with your IP. (IP.1 = 0.0.0.0).
 
 
 step 4
