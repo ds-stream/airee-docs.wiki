@@ -14,7 +14,7 @@
 In order to automate deployment and changes to Airflow instances Airee provides automated CI/CD leveraging GitHub Actions. Each of three repositories have own CI/CD process generated from template repositories. A preview of the completed tasks can be found in the Action tab. The files responsible for executing tasks are always located in .github/workflows.
 
 # App repo
-There are two workflows in the Application repository. They define how images are to be built.
+There are two workflows in the Application repository. They define how images are build.
 
 ## build_image_web.yaml
 This workflow runs when the infrastructure is created and whenever files in the app directory are modified.
