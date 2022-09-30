@@ -49,4 +49,4 @@ Documentation of a product can be found in the [Wiki](https://github.com/ds-stre
 ![](https://github.com/ds-stream/Airee-docs/blob/main/Wiki_images/roadmap.PNG)
 
 # Need help?
-Contact DS Stream and our team of Airflow DevOps and Data Engineer will help to meet your needs - hello@dsstream.com.
+Please contact DS Stream and our team of Airflow DevOps and Data Engineers will help to meet your needs - hello@dsstream.com.
