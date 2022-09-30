@@ -17,14 +17,14 @@
 There are three types of repositories: **app, infra, workspace**. 
 Repos structure is shown below:
 ![](https://github.com/ds-stream/Airee-docs/blob/main/Wiki_images/Airee%20repositories%20structure.png)
-- App repo contains Airflow yaml files, Flux configuration, Dockerfile use to build Airflow image and gcp_main.sh script, that applies Kubernetes yamls.
+- App repo contains Airflow yaml files, Flux configuration, Dockerfile to build Airflow image and gcp_main.sh script, that applies Kubernetes yamls.
 - Infra repo contains Terraform files with components required to build the whole infrastructure and to configure Kubernetes Cluster.
 - Workspace repo contains DAG files.
 
 Each of these repos is templated by [cookiecutter](https://cookiecutter.readthedocs.io/en/stable/). Therefore in every repo there is cookiecutter.json file. This file defines the values, that are used to fill in wildcards.
 
 # [App repo](https://github.com/DsAirKube/template_app_dev)
-App repo stores Airflow yaml files to get Airflow alive. There is [Flux](https://fluxcd.io/) also, which is application to compare Kubernetes yamls state with GitHub repository and to apply changes to the Cluster.
+App repo stores Airflow yaml files to get Airflow alive. There is [Flux](https://fluxcd.io/) also, which is an application to compare Kubernetes yamls state with GitHub repository and to apply changes to the Cluster.
 
 Responsible for applying yamls to the Cluster is **.github/workflows**. It stores GitHub workflow files. Description [here](https://dev.azure.com/AirKube/AirKube/_wiki/wikis/AirKube.wiki/77/GitHub-CI-CD-workflows).
  
@@ -36,7 +36,7 @@ App folder contains two files:  **airflow.cfg** and **requirements.txt**.
 **requirements.txt** stores additional packages, that will be install during Dockerfile execution. It can be blank.
 
 ## yamles/
-yamles folder contains Kubernetes manifests that brings Airflow to life. List of yamls: 
+Yamles folder contains Kubernetes manifests that bring Airflow to life. List of yamls: 
 
 - airflow_nfs_pvc.yaml
 
@@ -46,7 +46,7 @@ Creates pvc for NFS disk.
 Deploys NFS server to manage GCP disk. It is NFS file system -there are no ReadWriteMany systems for GCP.
 - airflow_pod_template.yaml
 
-Template pod definition in case of Kubernetes Executor in Airflow.
+Template Pod definition in case need of Kubernetes Executor in Airflow.
 - airflow_redis_deployment.yaml
 
 Redis Deployment for managing task queue in Airflow.
@@ -116,7 +116,7 @@ This directory contains :
 Responsible for connection to the GCP bucket
 - dashboard.tpl
 
-This dashboard monitors Cluster and brings information about status, health etc.
+Monitors Cluster and brings information about status, health etc.
 - infrastructure.tf
 
 Terraform file responsible for deploying the whole infrastructure in GCP e.g. VPC, Database, Database User, Cluster, Nodepools, Secrets in Secrets Manager
