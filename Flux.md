@@ -218,7 +218,7 @@ resource "github_repository_deploy_key" "flux" {
 }
 ```
 
-At the beginning, Workload Identity Service Account is created and configured. Workload Identity account is used to gather Google Account token. In turn, token is used by Flux to authenticate in GCR. This method is most secured and recommended by Flux, documented [here](https://fluxcd.io/docs/guides/cron-job-image-auth/#using-access-token-short-lived). Because lifetime of Token is 60 min, K8s cronjob is set to renew it (described later). Unfortunately first ran cannot be predicted. That is why Terraform script contains also initial token generation and putting it in dedicated secret (resource types google_service_account_access_token and kubernetes_secret).
+At the beginning, Workload Identity Service Account is created and configured. Workload Identity account is used to gather Google Account token. In turn, token is used by Flux to authenticate in GCR. This method is most secured and recommended by Flux, documented [here](https://fluxcd.io/docs/guides/cron-job-image-auth/#using-access-token-short-lived). Because lifetime of Token is 60 min, K8s cronjob is set to renew it (described later). Unfortunately first run cannot be predicted. That is why Terraform script contains also initial token generation and putting it in dedicated secret (resource types google_service_account_access_token and kubernetes_secret).
 
 Next step is preparation of flux bootstrap manifest files (resource type flux_install) and reconciliation configuration manifest files (resource type flux_sync). These files are next installed on K8s cluster.
 In many cases flux installs manifest files which are placed separately from core application files. Airee places them together in Application repository.
