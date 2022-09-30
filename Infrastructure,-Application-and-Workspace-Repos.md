@@ -17,7 +17,7 @@
 There are three types of repositories: **app, infra, workspace**. 
 Repos structure is shown below:
 ![](https://github.com/ds-stream/Airee-docs/blob/main/Wiki_images/Airee%20repositories%20structure.png)
-- App repo contains Airflow yaml files ,Flux configuration, Dockerfile used to build Airflow image and gcp_main.sh script, that applies Kubernetes yamls.
+- App repo contains Airflow yaml files, Flux configuration, Dockerfile used to build Airflow image and gcp_main.sh script, that applies Kubernetes yamls.
 - Infra repo contains Terraform files with components required to build whole infrastructure and to configure Kubernetes Cluster.
 - Workspace repo contains DAG files.
 
