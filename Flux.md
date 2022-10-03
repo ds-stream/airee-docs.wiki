@@ -251,14 +251,14 @@ Kustomize Controller is responsible for running continuous delivery pipelines fo
 # Image Automation
 
 Airee uses Flux image automation features in two ways:
-- Scanning GCR repository for images update
-- Updating kustomization manifest file in git repository when image has been updated.
+- Scanning GCR repository for images update.
+- Updating Kustomization manifest file in git repository when image has been updated.
 
 Image scanning configuration file is placed in /flux/airee-image-scaning.yaml. It contains information which GCR will be scanned and how often. It also holds credential details. Access to GCR is provided by Google access token stored in docker-registry K8s secret. Because token lifetime is only 60 minutes, there is dedicated K8s CronJob to renew it every 45 minutes. Manifest file of CronJob is placed in /flux/airee-gcr-sync.yaml. It uses Workload Identity feature of GKE to get token. This method of accessing is described [here](https://fluxcd.io/docs/guides/cron-job-image-auth/#using-access-token-short-lived).
 
 When new image appears after scanning, image autoupdate comes in. Image autoupdate is defined in /flux/airee-autoupdate.yaml manifest file. This component works together with image policy, which is defined in /flux/airee-image-policy.yaml.
 In image autoupdate we set up what repository and path had to be updated - in our case Application repository and path /yamls/. There is also information about commit details - commiter info and message.
-On the other hand, in image policy, we decide which image from GCR will be chosen. In Airee we tag images using pattern "{type}-{timestamp}", where type is "web" or "worker" and timestamp is in format "YYYYmmDDhhMMssZ" (eg. worker-20220622095000Z). Image is tagged with "worker" type when changes come from "workspace_data" repository and only "worker" pods need to be updated. If image is tagged with "web" type, change comes from Application repository and all pods need to be updated. Thanks to {timestamp} the newest image is taken. Base on this, tag proper image in kustomization file is updated.
+On the other hand, in image policy, we decide which image from GCR will be chosen. In Airee we tag images using pattern "{type}-{timestamp}", where type is "web" or "worker" and timestamp is in format "YYYYmmDDhhMMssZ" (eg. worker-20220622095000Z). Image is tagged with "worker" type when changes come from "workspace_data" repository and only "worker" PODs need to be updated. If image is tagged with "web" type, change comes from Application repository and all PODs need to be updated. Thanks to {timestamp} the newest image is taken. Base on this, tag proper image in kustomization file is updated.
 These polices are passed to kustomization file using dedicated "markers": '{"$imagepolicy": "<policy-namespace>:<policy-name>"}' placed as a comment in proper line.
 Example of kustomization file:
 ```yaml
