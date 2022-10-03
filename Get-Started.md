@@ -81,7 +81,7 @@ docker run --rm controller -t <PERSONALTOKEN> -w <AIREE_WORKSPACE_NAME> -r small
 ```
 ![](https://github.com/ds-stream/Airee-docs/blob/main/Wiki_images/create_airee.png)
 
-Controller creates repositories with proper configuration. Now GitHub actions ran on gcp-runner will setup Airee. It will take around 15 minutes.
+Controller creates repositories with proper configuration. Now GitHub actions are running on gcp-runner and  will setup Airee. It will take around 15 minutes.
 
 ## Start using Airee!
 
