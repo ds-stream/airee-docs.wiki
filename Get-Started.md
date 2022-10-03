@@ -6,9 +6,9 @@ Prepare:
 - GCP project for application  
 - GitHub organization where project will be placed  
 - on local machine:  
-	- connected gcloud cli ([help](https://cloud.google.com/sdk/gcloud/reference/auth/login)) with [permission](https://github.com/ds-stream/Airee-docs/wiki/Airee-workspace-creation-flowchart#prerequisites)
+	- connected gcloud CLI ([help](https://cloud.google.com/sdk/gcloud/reference/auth/login)) with [permission](https://github.com/ds-stream/Airee-docs/wiki/Airee-workspace-creation-flowchart#prerequisites)
 	- kubectl  
-	- docker  
+	- Docker  
 
 
 # Prepare Runner
