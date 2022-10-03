@@ -26,7 +26,7 @@ Once launched, the following steps are performed:
 - creating key and certificates files
 - building and pushing an image tagged with the web prefix and timestamp
 
-After the image is build and pushed to GCR, it is applied to all pods by Flux.
+After the image is build and pushed to GCR, it is applied to all PODs by Flux.
 
 ## build_image_worker.yaml
 This workflow is triggered when changes are made to the Workspace Data repository, for example after adding new DAGs.
@@ -37,20 +37,20 @@ Once launched, the following steps are performed:
 - creating key and certificates files
 - building and pushing an image tagged with the web prefix and timestamp
 
-After the image is build and pushed to GCR, it will be applied only to the worker's pod, so that there will be no downtime in the Airflow UI.
+After the image is build and pushed to GCR, it will be applied only to the worker's POD, so that there will be no downtime in the Airflow UI.
 
 # Workspace repo
 There is one workflow file here.
 
 ## add_dags.yaml
 This workflow runs whenever changes are made to DAGs directory. The content of the file varies depending on the way DAGs are updated ([more info here](https://github.com/ds-stream/Airee-docs/wiki/Airee-workspace-creation-flowchart#dag-update)). When upgrading DAGs with image build, the main task of this workflow is to trigger image building. Upon detection of changes, a workflow called build_image_worker.yaml is started building the image that is in the repo app.
-When upgrading via NFS, it checks to see which files have changed. These files are listed and then sent to the NFS server.
+When upgrading via NFS, it checks to see which files have been changed. These files are listed and then sent to the NFS server.
 
 # Infra repo
 There are four workflows in this repository that are responsible for proper start, pause and destruction of the infrastructure.
 
 ## temp_controller.yaml
-This workflow is responsible for deciding whether the infrastructure is going to be up and running, paused or destroyed. If the status.json file is selected "up", the workflow, that starts the infrastructure defined in the cicdsetup.yaml file, will be called. If the status.json file is "down", the destroy procedure, which is  defined in the cicddestroy.yaml file, will be called. If the status.json file is "pause", workers disabled procedure defined in cicdpause.yaml will be called.
+This workflow is responsible for deciding whether the infrastructure is going to be up and running, paused or destroyed. If the status.json file is selected "up", the workflow, that starts the infrastructure defined in the cicdsetup.yaml file, will be called. If the status.json file is "down", the destroy procedure, which is defined in the cicddestroy.yaml file, will be called. If the status.json file is "pause", workers disabled procedure defined in cicdpause.yaml will be called.
 
 ## cicdsetup.yaml
 When this workflow is triggered, the infrastructure begins to start.
