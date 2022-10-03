@@ -1,0 +1,103 @@
+# quick start
+
+This tutorial shows you how to setup Airee workspace in few simple steps. Let's start!
+
+# Before you begin:
+
+Prepare:  
+- GCP project for application  
+- GitHub organization where project will be placed  
+- on local machine:  
+	- connected gcloud cli ([help](https://cloud.google.com/sdk/gcloud/reference/auth/login)) with [permission](https://github.com/ds-stream/Airee-docs/wiki/Airee-workspace-creation-flowchart#prerequisites)
+	- kubectl  
+	- docker  
+
+
+# Prepare Runner
+
+## Clone GCP runner repository
+
+You can clone repository using this command:  
+
+```bash
+git clone --branch gcp-runner https://github.com/ds-stream/runner-container.git
+```
+
+## Create runner
+
+Prepare:  
+- GitHub Organization name  
+- GitHub [PAT](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token) with at least [those](https://github.com/ds-stream/Airee-docs/wiki/Self-hosted-runner#how-to-use) permissions 
+- ID of gcp project.  
+- Global [unique](https://cloud.google.com/storage/docs/naming-buckets) name of GCP bucket for terraform state files.
+  
+Run setup script from root folder:
+```bash
+bash setup.sh -p <GCP_PROJECT_ID> -o <GITHUB_ORGANIZATION_NAME> -t <PERSONALTOKEN> -a gcp,airee -i 2 -b <GCP_BUCKET_NAME>
+```
+
+This will take around 10-15 min, depends of local machine and network connection. Two docker images need to be build and pushed to gcr.
+
+# Setup Airee
+
+## Fork templates
+
+Fork Airee repositories templates to your GitHub Organization. Keep naming, otherwise controller configuration had to be changed.
+Please fork all branches.
+
+https://github.com/ds-stream/template_infra_dev
+https://github.com/ds-stream/template_app_dev
+https://github.com/ds-stream/template_workspace_data_dev
+
+## Clone controller repository
+
+Clone latest version
+
+```bash
+git clone --branch airee_v1.1.0 https://github.com/ds-stream/airee-controller.git
+```
+
+## Build controller application image
+
+Go to root folder where Docker file is placed and run command:
+
+```bash
+docker build . -t controller
+```
+
+## Create Airee workspace
+
+Prepare:  
+- GitHub Organization name  
+- GitHub [PAT](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token) with at least [those](https://github.com/ds-stream/Airee-docs/wiki/Airee-workspace-creation-flowchart#prerequisites)
+- ID of gcp project  
+- Name of GCP bucket that will keep terraform state files, created/declare during runner creation.  
+- Name of your first Airee workspace! 
+- Current version of Airee - "airee_v1.1.0"
+
+
+```bash
+docker run --rm controller -t <PERSONALTOKEN> -w <AIREE_WORKSPACE_NAME> -r small -e dev -p <GCP_PROJECT_ID> -l gcp,airee -s <GCP_BUCKET_NAME> -b airee_v1.1.0 -g <GITHUB_ORGANIZATION_NAME>
+```
+
+Controller create repositories with proper configuration. Now GitHub actions ran on gcp-runner will setup Airee. It will take around 15 min. 
+
+## Start using Airee!
+
+Check IP in GitHub action log. You can find it at {https://github.com/{GITHUB_ORGANIZATION_NAME}/{AIREE_WORKSPACE_NAME}_infra_dev/actions/workflows/cicdsetup.yaml} in action tab:  
+  
+picture  
+  
+You will need also admin password to Airflow. You can find it in secret menager {https://console.cloud.google.com/security/secret-manager}:
+  
+picture
+  
+You can log in to Airflow:
+  
+picture  
+  
+
+## Destroy
+
+To destroy Airee fallow [this](https://github.com/ds-stream/Airee-docs/wiki/Guidelines-and-Tips#airee-workspace-destroy) instructions.
+Runner application need to be destroyed manualy. You need to delete cluster, images in gcr and service account. Please delete Airee first! Otherwise CI/CD jobs will not have where to ran.
