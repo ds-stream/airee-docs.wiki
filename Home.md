@@ -1,6 +1,6 @@
 # What is Airee? 
 Airee is an Airflow as a Service product.
-Is automated solution to deploy Airflow on the cloud. It makes deployment of Kubernetes Cluster with Airflow application easy.
+Is automated solution to deploy Airflow on the cloud. It makes deployment of Kubernetes Cluster with Airflow application quick and easy.
 Airee boosts effectiveness and lets users focus on building data workflows not provisioning infrastructure or implementing CI/CD.
 
 # Features
