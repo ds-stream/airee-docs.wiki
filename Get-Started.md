@@ -82,7 +82,7 @@ Controller create repositories with proper configuration. Now GitHub actions ran
 
 ## Start using Airee!
 
-Check IP in GitHub action log. You can find it at {https://github.com/{GITHUB_ORGANIZATION_NAME}/{AIREE_WORKSPACE_NAME}_infra_dev/actions/workflows/cicdsetup.yaml} in action tab:  
+Check IP in GitHub action log. You can find it at https://github.com/{GITHUB_ORGANIZATION_NAME}/{AIREE_WORKSPACE_NAME}_infra_dev/actions/workflows/cicdsetup.yaml in action tab:  
   
 picture  
   
