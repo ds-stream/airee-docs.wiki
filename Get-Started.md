@@ -89,7 +89,7 @@ Check IP in GitHub action log. You can find it at https://github.com/{GITHUB_ORG
   
 ![](https://github.com/ds-stream/Airee-docs/blob/main/Wiki_images/get_ip_airee.png)
   
-You will need also admin password to Airflow. You can find it in secret manager https://console.cloud.google.com/security/secret-manager:
+You will need also admin password to Airflow. You can find it in Secret Manager https://console.cloud.google.com/security/secret-manager:
   
 ![](https://github.com/ds-stream/Airee-docs/blob/main/Wiki_images/secret_with_adminpass.png)
   
