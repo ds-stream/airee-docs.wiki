@@ -24,9 +24,9 @@ git clone --branch gcp-runner https://github.com/ds-stream/runner-container.git
 ## Create runner
 
 Prepare:  
-- GitHub Organization name  
+- GitHub organization name  
 - GitHub [PAT](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token) with at least [those](https://github.com/ds-stream/Airee-docs/wiki/Self-hosted-runner#how-to-use) permissions 
-- ID of gcp project.  
+- ID of GCP project.  
 - Global [unique](https://cloud.google.com/storage/docs/naming-buckets) name of GCP bucket for terraform state files.
   
 Run setup script from root folder:
@@ -36,20 +36,20 @@ bash setup.sh -p <GCP_PROJECT_ID> -o <GITHUB_ORGANIZATION_NAME> -t <PERSONALTOKE
 
 ![](https://github.com/ds-stream/Airee-docs/blob/main/Wiki_images/build_runner.png)
 
-This will take around 10-15 min, depends of local machine and network connection. Two docker images need to be build and pushed to gcr.
+This will take around 10-15 min, depends on local machine and network connection. Two Docker images need to be build and pushed to gcr.
 
 # Setup Airee
 
 ## Fork templates
 
-Fork Airee repositories templates to your GitHub Organization. Keep naming, otherwise controller configuration had to be changed.
+Fork Airee repositories templates to your GitHub organization. Keep naming, otherwise Controller configuration has to be changed.
 Please fork all branches.
 
 https://github.com/ds-stream/template_infra_dev  
 https://github.com/ds-stream/template_app_dev  
 https://github.com/ds-stream/template_workspace_data_dev  
 
-## Clone controller repository
+## Clone Controller repository
 
 Clone latest version
 
@@ -57,7 +57,7 @@ Clone latest version
 git clone --branch airee_v1.1.0 https://github.com/ds-stream/airee-controller.git
 ```
 
-## Build controller application image
+## Build Controller application image
 
 Go to root folder where Docker file is placed and run command:
 
@@ -68,9 +68,9 @@ docker build . -t controller
 ## Create Airee workspace
 
 Prepare:  
-- GitHub Organization name  
+- GitHub organization name  
 - GitHub [PAT](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token) with at least [those](https://github.com/ds-stream/Airee-docs/wiki/Airee-workspace-creation-flowchart#prerequisites) permissions  
-- ID of gcp project  
+- ID of GCP project  
 - Name of GCP bucket that will keep terraform state files, created/declare during runner creation.  
 - Name of your first Airee workspace! 
 - Current version of Airee - "airee_v1.1.0"
@@ -81,7 +81,7 @@ docker run --rm controller -t <PERSONALTOKEN> -w <AIREE_WORKSPACE_NAME> -r small
 ```
 ![](https://github.com/ds-stream/Airee-docs/blob/main/Wiki_images/create_airee.png)
 
-Controller create repositories with proper configuration. Now GitHub actions ran on gcp-runner will setup Airee. It will take around 15 min. 
+Controller creates repositories with proper configuration. Now GitHub actions ran on gcp-runner will setup Airee. It will take around 15 minutes.
 
 ## Start using Airee!
 
@@ -89,7 +89,7 @@ Check IP in GitHub action log. You can find it at https://github.com/{GITHUB_ORG
   
 ![](https://github.com/ds-stream/Airee-docs/blob/main/Wiki_images/get_ip_airee.png)
   
-You will need also admin password to Airflow. You can find it in secret menager https://console.cloud.google.com/security/secret-manager:
+You will need also admin password to Airflow. You can find it in secret manager https://console.cloud.google.com/security/secret-manager:
   
 ![](https://github.com/ds-stream/Airee-docs/blob/main/Wiki_images/secret_with_adminpass.png)
   
@@ -99,5 +99,5 @@ You can log in to Airflow:
 
 ## Destroy
 
-To destroy Airee fallow [this](https://github.com/ds-stream/Airee-docs/wiki/Guidelines-and-Tips#airee-workspace-destroy) instructions.
-Runner application need to be destroyed manualy. You need to delete cluster, images in gcr and service account. Please delete Airee first! Otherwise CI/CD jobs will not have where to ran.
+To destroy Airee follow [this](https://github.com/ds-stream/Airee-docs/wiki/Guidelines-and-Tips#airee-workspace-destroy) instructions.
+Runner application needs to be destroy manually. You need to delete cluster, images in gcr and service account. Please delete Airee first! Otherwise CI/CD jobs will not have where to run.
