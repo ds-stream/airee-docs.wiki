@@ -206,7 +206,7 @@ When workflows in Actions tab are finished, check changes on GCP cluster.
 step 5
 
 Login to GCP.
-Go to Kubernetes Cluster.
+Go to Kubernetes cluster.
 Check your cluster, if all changes to workloads has been applied.
 
 # Airee workspace destroy
@@ -246,9 +246,9 @@ git commit -m 'Change in status from up to down'
 git push
 ```
 
-Your workspace had been destroyed.
+Your workspace has been destroyed.
 
-# Airee dag update
+# Airee DAG update
 
 Steps needed to update DAGs in Airflow.
 
@@ -501,5 +501,5 @@ When workflows in Actions tab are finished check changes on GCP cluster.
 step 3
 
 Login to GCP.
-Go to Kubernetes Cluster.
+Go to Kubernetes cluster.
 Check your cluster if all changes to workloads are applied.
