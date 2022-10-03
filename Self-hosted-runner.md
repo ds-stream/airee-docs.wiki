@@ -136,16 +136,30 @@ The script can be run locally. Requirements:
 
 - gcloud cli - logged as a project owner to set up infrastructure
 - kubectl - for setting up app on cluster
-- Docker - to build and publish images for runner-app and Airee base image
+- Docker - to build and publish images for runner-app and Airee base image  
+
 ## How to use
-The script is placed in root foder ./setup.sh
+The script is placed in root folder ./setup.sh
+
+To create runner prepare:
+- GitHub Organization name  
+- GitHub [PAT](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token) with permissions:
+    - repo  
+    - workflow  
+    - admin:org  
+    - admin:public_key  
+    - admin:enterprise  
+    - project  
+- ID of GCP project.  
+- Global [unique](https://cloud.google.com/storage/docs/naming-buckets) name of GCP bucket for terraform state files.
+
 
 Parameters:
 
 - -p {project_id} - GCP project-id - owner role needed - **Required**
 - -o {gh_org} - name of GitHub Organization where GH Self-Hosted runner will be created - **Required**
 - -t {gh_token} - Personal Access Token to GitHub. Token with at least two permissions: "admin:enterprise" and "admin:org" - **Required**
-- -b {bucket_name} - backend bucked for Terraform state - **Required**
+- -b {bucket_name} - backend bucket for Terraform state - **Required**
 - -r {runner_cluster_name} - name of cluster - default "runner-cluster"
 - -g {gke_region} - GKE region, default us-central1-c
 - -l {gke_node_location} - GKE node location, default us-central1-c
@@ -153,7 +167,7 @@ Parameters:
 - -m {gke_machine_type} - GKE node machine type, default e2-standard-2
 - -s {sa_name} - GCP Service Account name, default "runner-sa"
 - -a {ghr_labels} - GitHub runner labels. Provide labels separated by comma without spaces, e.g: "gcp,test,runner,airee". Default value: "gcp,airflow"
-- -i {replica_num} - number of runners, default 1
+- -i {replica_num} - number of runners, default 2
 - -d {deployment_name} - name of deployment
 
 Examples of usage:
