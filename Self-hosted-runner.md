@@ -14,7 +14,7 @@
 # Overview
 Link to GitHub repository: https://github.com/DsAirKube/runner-container
 
-Yaml files such as runner-deployment.yaml and runner-statefulset.yaml create a Kubernetes deployment/statefulset object, which generates one Pod that contains two containers. First container launches a GitHub action runner and second container runs a daemon Docker. They cooperate with each other and therefore the runner is able to run Docker containers while executing CI/CD pipelines.
+Yaml files such as runner-deployment.yaml and runner-statefulset.yaml create a Kubernetes deployment/statefulset object, which generates one POD, that contains two containers. First container launches a GitHub action runner and second container runs a daemon Docker. They cooperate with each other and therefore the runner is able to run Docker containers while executing CI/CD pipelines.
 
 Runner allows you to run selected pipelines. Predefined yaml files of the CI / CD process run their code in the runner service. The code typically triggers a Terraform run, which creates or removes the Airee application cluster infrastructure.
 
@@ -43,8 +43,8 @@ CI/CD pipeline will use this key to configure GCP connection.
 - Generate PAT token, which allows to read runner tokens automatically. Click profile on the top right corner and follow the path `/ Settings / Developer settings / Personal acces tokens / Generate new token`. Select the required permissions and save the PAT token as a secret in Kubernetes by putting the value in the token.yaml file.
 `kubectl apply -f k8s-yaml-files/token.yaml`
 
-- Build docker image for runner
-creates the docker image
+- Build Docker image for runner
+creates the Docker image
 
   `cd docker-image`
 
@@ -73,7 +73,7 @@ authorization with the registry via the temporary token
 
   Example: `docker push airflowkubernetesui.azurecr.io/runner-container`
 
-- Configure the appropriate connection between your Kubernetes cluster and the Cloud Registry. Thanks to this Pod has no problems to download images.
+- Configure the appropriate connection between your Kubernetes cluster and the Cloud Registry. Thanks to this POD has no problems to download images.
 
   Pattern: `az aks update -n __kubernetes_cluster_name__ -g __group_resources__ --attach-acr __container_registry__`
 
@@ -88,7 +88,7 @@ authorization with the registry via the temporary token
 - Create the deployment 
 `kubectl apply -f k8s-yaml-files/runner-deployment.yaml`
 
-If you want to set up multiple replicas, create a StatefulSet object instead of Deployment. The runner-statefulset.yaml file creates a StatefulSet object and generates different runner name for each Pod. It prevents from generating problems with replacing the runner when restarting the Pod. 
+If you want to set up multiple replicas, create a StatefulSet object instead of Deployment. The runner-statefulset.yaml file creates a StatefulSet object and generates different runner name for each POD. It prevents from generating problems with replacing the runner when restarting the POD. 
 `kubectl apply -f k8s-yaml-files/runner-statefulset.yaml`
 
 ## Description of the runner-statefulset.yaml file
@@ -113,7 +113,7 @@ replicas - number of desired and available runners
 
 ## Description of the Dockerfile definition
 You can find the original file [here](https://github.com/DsAirKube/runner-container/blob/main/docker-image/Dockerfile).
-This Dockerfile is designed to generate docker runner image.
+This Dockerfile is designed to generate Docker runner image.
 The generated image contains tools such as: Docker CLI, gcloud, Terraform, kubectl.
 There are defined variables, few of them were described earlier. 
 In order to update the version of GitHub action runner you should change the value of RUNNER_VERSION variable and rebuild the Docker image.
@@ -135,14 +135,14 @@ The runner-container app for GCP contains bash file script which:
 The script can be run locally. Requirements:
 
 - gcloud cli - logged as a project owner to set up infrastructure
-- kubectl - for set up app on cluster
+- kubectl - for setting up app on cluster
 - Docker - to build and publish images for runner-app and Airee base image
 ## How to use
 The script is placed in root foder ./setup.sh
 
 Parameters:
 
-- -p {project_id} - gcp project-id - owner role needed - **Required**
+- -p {project_id} - GCP project-id - owner role needed - **Required**
 - -o {gh_org} - name of GitHub Organization where GH Self-Hosted runner will be created - **Required**
 - -t {gh_token} - Personal Access Token to GitHub. Token with at least two permissions: "admin:enterprise" and "admin:org" - **Required**
 - -b {bucket_name} - backend bucked for Terraform state - **Required**
@@ -170,7 +170,7 @@ Custom labels
 
 ## Initial script steps
 - Sets variables base on params
-- Checks if gcloud, kubectl and docker apps are on env
+- Checks if gcloud, kubectl and Docker apps are on env
 - Sets default project
 - Enables all services/APIs
 - Creates cluster or update if exists
