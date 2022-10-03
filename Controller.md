@@ -8,7 +8,7 @@
 
 # Overview
 
-Document contains description of controller application which is a CLI containerized app for Airee workspace management.
+Document contains description of Controller application which is a CLI containerized app for Airee workspace management.
 Controller repository can be found [here](https://github.com/ds-stream/airee-controller). Application is written in Python and is containerized using Docker. All modules, classes, methods and functions are documented using docstrings with [Google convention](https://github.com/google/styleguide/blob/gh-pages/pyguide.md#38-comments-and-docstrings).
 
 In the current version Controller can create Airee instance repositories on GitHub with proper configuration together with initial commits. These commits trigger initial CI/CD jobs, that set up whole Airee infrastructure and application.
@@ -16,7 +16,7 @@ In the current version Controller can create Airee instance repositories on GitH
 
 # Configuration
 
-Controller contains basic configuration with names of cookicutter templates repositories and logging configuration.
+Controller contains basic configuration with names of cookiecutter templates repositories and logging configuration.
 Template repositories need to be placed in GitHub organization where Airee instance/repositories will be placed.
 Configuration variables are in config.py file.
 
@@ -45,7 +45,7 @@ Logging level and format are defined in variables log_lvl and formatter.
 
 Controller is a containerized application. Because of that, image needs to be built in the first step. Then image can be moved to the container registry or just used from local machine. Image is built on Ubuntu OS with Python3 and all requirements libraries for application are listed in requirements.txt file.
 
-Docker file with image definition is placed in root path of controller repository.
+Docker file with image definition is placed in root path of Controller repository.
 Image can be built using command:
 
 ```sh
@@ -54,13 +54,13 @@ docker build . -t controller
 
 # Creation of Repositories
 
-The entrypoint Python script of controller Docker image contains instruction to create all three repositories - app, infra and workspace data. Repositories are created in defined order:
+The entry point Python script of Controller Docker image contains instruction to create all three repositories - app, infra and workspace data. Repositories are created in defined order:
 1. workspace data
 2. app
 3. infra
 
-All repositories are created using GitHub Python API (auth by PAT). Controller adds deploy key to empty repository. Deploy key is used to communicate with git repository by pygit2 framework. Every repository has also secret with PAT (provided to controller as a parameter) used by CI/CD jobs. Repository templates are using [cookiecutter](https://cookiecutter.readthedocs.io/en/1.7.2/index.html#). Template is filled using provided variables and application files are pushed to repositories using deploy key.
-Application repository has two additional steps. The first is adding deploy private key from Workspace Data repository as a secret and second is adding Workspace Data repository as a submodule to Application repository.
+All repositories are created by using GitHub Python API (auth by PAT). Controller adds deploy key to empty repository. Deploy key is used to communicate with git repository by pygit2 framework. Every repository has also secret with PAT (provided to controller as a parameter) used by CI/CD jobs. Repository templates use [cookiecutter](https://cookiecutter.readthedocs.io/en/1.7.2/index.html#). Template is filled by using provided variables and application files are pushed to repositories by using deploy key.
+Application repository has two additional steps. The first step is to add deploy private key from Workspace Data repository as a secret and second step is to add Workspace Data repository as a submodule to application repository.
 After initial commits, initial CI/CD jobs on GitHub Actions are triggered.
 
 ## Run application
@@ -91,7 +91,7 @@ PAT (Personal Access Token) should have at least listed access scope:
   - admin:public_key
 - key and cert
 Key and cert parameters can be omitted, than self-signed certs are created
-- domain and dsnzone
+- domain and dns-zone.
 These params can be provided only when key and cert are provided.
 
 Example command:
