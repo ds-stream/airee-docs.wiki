@@ -69,7 +69,7 @@ docker build . -t controller
 
 Prepare:  
 - GitHub Organization name  
-- GitHub [PAT](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token) with at least [those](https://github.com/ds-stream/Airee-docs/wiki/Airee-workspace-creation-flowchart#prerequisites)
+- GitHub [PAT](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token) with at least [those](https://github.com/ds-stream/Airee-docs/wiki/Airee-workspace-creation-flowchart#prerequisites) permissions  
 - ID of gcp project  
 - Name of GCP bucket that will keep terraform state files, created/declare during runner creation.  
 - Name of your first Airee workspace! 
