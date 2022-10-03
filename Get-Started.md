@@ -1,6 +1,6 @@
 This tutorial shows you how to setup Airee workspace on GCP in few simple steps. Let's start!
 
-# Before you begin:
+# Before you begin
 
 Prepare:  
 - GCP project for application  
