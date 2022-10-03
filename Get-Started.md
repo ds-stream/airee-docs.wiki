@@ -34,6 +34,8 @@ Run setup script from root folder:
 bash setup.sh -p <GCP_PROJECT_ID> -o <GITHUB_ORGANIZATION_NAME> -t <PERSONALTOKEN> -a gcp,airee -i 2 -b <GCP_BUCKET_NAME>
 ```
 
+![](https://github.com/ds-stream/Airee-docs/blob/main/Wiki_images/build_runner.png)
+
 This will take around 10-15 min, depends of local machine and network connection. Two docker images need to be build and pushed to gcr.
 
 # Setup Airee
@@ -77,6 +79,7 @@ Prepare:
 ```bash
 docker run --rm controller -t <PERSONALTOKEN> -w <AIREE_WORKSPACE_NAME> -r small -e dev -p <GCP_PROJECT_ID> -l gcp,airee -s <GCP_BUCKET_NAME> -b airee_v1.1.0 -g <GITHUB_ORGANIZATION_NAME>
 ```
+![](https://github.com/ds-stream/Airee-docs/blob/main/Wiki_images/create_airee.png)
 
 Controller create repositories with proper configuration. Now GitHub actions ran on gcp-runner will setup Airee. It will take around 15 min. 
 
@@ -84,16 +87,15 @@ Controller create repositories with proper configuration. Now GitHub actions ran
 
 Check IP in GitHub action log. You can find it at https://github.com/{GITHUB_ORGANIZATION_NAME}/{AIREE_WORKSPACE_NAME}_infra_dev/actions/workflows/cicdsetup.yaml in action tab:  
   
-picture  
+![](https://github.com/ds-stream/Airee-docs/blob/main/Wiki_images/get_ip_airee.png)
   
 You will need also admin password to Airflow. You can find it in secret menager {https://console.cloud.google.com/security/secret-manager}:
   
-picture
+![](https://github.com/ds-stream/Airee-docs/blob/main/Wiki_images/secret_with_adminpass.png)
   
 You can log in to Airflow:
   
-picture  
-  
+![](https://github.com/ds-stream/Airee-docs/blob/main/Wiki_images/aqs_login.png)  
 
 ## Destroy
 
