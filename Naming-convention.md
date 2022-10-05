@@ -1,14 +1,14 @@
 # Overview
-Document contain naming convention used in the Airee project.
-All the information in this document should be reflected in the project.
+Document contains naming convention used in Airee project.
+All information in this document should be reflected in the project.
 # Repository
 Format of repository name:
 {workspace_name}\_{repo_type}\_{env}
 - {workspace_name} - name of the created workspace
 - {repo_type} - Repository type
-    - "workspace_data" - repo containing airflow files like dags, templates, plugins etc.
-    - "app" - repo containing definition of docker image, kubernetes manifest etc.
-    - "infra" - repo containing infrastructure code - terraform
+    - "workspace_data" - repo containing Airflow files like DAGs, templates, plugins etc.
+    - "app" - repo containing definition of Docker image, Kubernetes manifest etc.
+    - "infra" - repo containing infrastructure code - Terraform
 - {env} - environment variable:
     - prd
     - uat
