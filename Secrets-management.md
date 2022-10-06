@@ -1,7 +1,7 @@
 # List of context
 
 - [Overview](#overview)
-- [[workspace_name]-postgress_conn_string](#prefix-postgress_conn_string)
+- [[workspace_name]-postgress_conn_string](#workspace_name-postgress_conn_string)
 - [[workspace_name]-admin_password](#prefix-admin_password)
 - [[workspace_name]-fernet_key](#prefix-fernet_key)
 
