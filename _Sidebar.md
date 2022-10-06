@@ -71,6 +71,14 @@
   * [**Configuration**](https://github.com/ds-stream/Airee-docs/wiki/Flux#configuration)
   * [**Source and Kustomize Controller**](https://github.com/ds-stream/Airee-docs/wiki/Flux#source-and-kustomize-controller)
   * [**Image Automation**](https://github.com/ds-stream/Airee-docs/wiki/Flux#image-automation)
+* [**Secrets management**](https://github.com/ds-stream/Airee-docs/wiki/Secrets-management)
+  * [**List of context**](https://github.com/ds-stream/Airee-docs/wiki/Secrets-management#list-of-context)
+  * [**Overview**](https://github.com/ds-stream/Airee-docs/wiki/Secrets-management#overview)
+  * [**[workspace_name]-postgress_conn_string**](https://github.com/ds-stream/Airee-docs/wiki/Secrets-management#workspace_name-postgress_conn_string)
+  * [**[workspace_name]-admin_password**](https://github.com/ds-stream/Airee-docs/wiki/Secrets-management#workspace_name-admin_password)
+  * [**[workspace_name]-fernet_key**](https://github.com/ds-stream/Airee-docs/wiki/Secrets-management#workspace_name-fernet_key)  
+  * [**SSL certificates**](https://github.com/ds-stream/Airee-docs/wiki/Secrets-management#ssl-certificates)
+
 
 
 * [User manual][usermanual]
