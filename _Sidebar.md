@@ -43,7 +43,7 @@
   * [**List of context**](https://github.com/ds-stream/Airee-docs/wiki/GitHub-CI-CD-workflows#list-of-context)
   * [**Overview**](https://github.com/ds-stream/Airee-docs/wiki/GitHub-CI-CD-workflows#overview)
   * [**App repo**](https://github.com/ds-stream/Airee-docs/wiki/GitHub-CI-CD-workflows#app-repo)
-    * [**Build image web.yaml**](https://github.com/ds-stream/Airee-docs/wiki/GitHub-CI-CD-workflows#build_image_webyaml)
+    * [**build_image_web.yaml**](https://github.com/ds-stream/Airee-docs/wiki/GitHub-CI-CD-workflows#build_image_webyaml)
 
 * [**Flux**](https://github.com/ds-stream Airee-docs/wiki/Flux)
 
