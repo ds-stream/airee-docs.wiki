@@ -32,6 +32,11 @@
   * [**DAG update**](https://github.com/ds-stream/Airee-docs/wiki/Airee-workspace-creation-flowchart#dag-update)
     * [**DAGs kept on NFS**](https://github.com/ds-stream/Airee-docs/wiki/Airee-workspace-creation-flowchart#dags-kept-on-nfs)
     * [**DAGs mounted into image**](https://github.com/ds-stream/Airee-docs/wiki/Airee-workspace-creation-flowchart#dags-mounted-into-image)
+* [**Controller**](https://github.com/ds-stream/Airee-docs/wiki/Controller)
+  * [**List of context**](https://github.com/ds-stream/Airee-docs/wiki/Controller#list-of-context)
+  * [**Overview**](https://github.com/ds-stream/Airee-docs/wiki/Controller#overview)
+  * [**Configuration**](https://github.com/ds-stream/Airee-docs/wiki/Controller#configuration)
+
 * [**Flux**](https://github.com/ds-stream Airee-docs/wiki/Flux)
 
 * [User manual][usermanual]
