@@ -24,6 +24,14 @@
     * [**Destroy**](https://github.com/ds-stream/Airee-docs/wiki/Get-Started#destroy)
 * [**Airee workspace creation flowchart**](https://github.com/ds-stream/Airee-docs/wiki/Airee-workspace-creation-flowchart)
   * [**List of context**](https://github.com/ds-stream/Airee-docs/wiki/Airee-workspace-creation-flowchart#list-of-context)
+  * [**Overview**](https://github.com/ds-stream/Airee-docs/wiki/Airee-workspace-creation-flowchart#overview)
+  * [**Prerequisites**](https://github.com/ds-stream/Airee-docs/wiki/Airee-workspace-creation-flowchart#prerequisites)
+  * [**Repositories creation**](https://github.com/ds-stream/Airee-docs/wiki/Airee-workspace-creation-flowchart#repositories-creation)
+  * [**Infrastructure deployment**](https://github.com/ds-stream/Airee-docs/wiki/Airee-workspace-creation-flowchart#infrastructure-deployment)
+  * [**Application deployment**](https://github.com/ds-stream/Airee-docs/wiki/Airee-workspace-creation-flowchart#application-deployment)
+  * [**DAG update**](https://github.com/ds-stream/Airee-docs/wiki/Airee-workspace-creation-flowchart#dag-update)
+    * [**DAGs kept on NFS**](https://github.com/ds-stream/Airee-docs/wiki/Airee-workspace-creation-flowchart#dags-kept-on-nfs)
+    * [**DAGs mounted into image**](https://github.com/ds-stream/Airee-docs/wiki/Airee-workspace-creation-flowchart#dags-mounted-into-image)
 * [**Flux**](https://github.com/ds-stream Airee-docs/wiki/Flux)
 
 * [User manual][usermanual]
