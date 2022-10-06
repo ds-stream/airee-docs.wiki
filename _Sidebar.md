@@ -44,7 +44,14 @@
   * [**Overview**](https://github.com/ds-stream/Airee-docs/wiki/GitHub-CI-CD-workflows#overview)
   * [**App repo**](https://github.com/ds-stream/Airee-docs/wiki/GitHub-CI-CD-workflows#app-repo)
     * [**build_image_web.yaml**](https://github.com/ds-stream/Airee-docs/wiki/GitHub-CI-CD-workflows#build_image_webyaml)
-
+    * [**build_image_worker.yaml**](https://github.com/ds-stream/Airee-docs/wiki/GitHub-CI-CD-workflows#build_image_workeryaml)
+  * [**Workspace repo**](https://github.com/ds-stream/Airee-docs/wiki/GitHub-CI-CD-workflows#workspace-repo)
+    * [**add_dags.yaml**](https://github.com/ds-stream/Airee-docs/wiki/GitHub-CI-CD-workflows#add_dagsyaml)
+  * [**Infra repo**](https://github.com/ds-stream/Airee-docs/wiki/GitHub-CI-CD-workflows#infra-repo)
+    * [**temp_controller.yaml**](https://github.com/ds-stream/Airee-docs/wiki/GitHub-CI-CD-workflows#temp_controlleryaml)
+    * [**cicdsetup.yaml**](https://github.com/ds-stream/Airee-docs/wiki/GitHub-CI-CD-workflows#cicdsetupyaml)
+    * [**cicdpause.yaml**](https://github.com/ds-stream/Airee-docs/wiki/GitHub-CI-CD-workflows#cicdpauseyaml)
+    * [**cicddestroy.yaml**](https://github.com/ds-stream/Airee-docs/wiki/GitHub-CI-CD-workflows#cicddestroyyaml)
 * [**Flux**](https://github.com/ds-stream Airee-docs/wiki/Flux)
 
 * [User manual][usermanual]
