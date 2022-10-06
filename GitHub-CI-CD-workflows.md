@@ -7,7 +7,7 @@
 - [Workspace repo](#workspace-repo)
   - [add_dags.yaml](#add_dagsyaml)
 - [Infra repo](#infra-repo)
-  - [trigger_build_image.yaml](#trigger_build_imageyaml)
+  - [temp_controller.yaml](#temp_controlleryaml)
   - [cicdsetup.yaml](#cicdsetupyaml)
   - [cicddestroy.yaml](#cicddestroyyaml)
 # Overview
