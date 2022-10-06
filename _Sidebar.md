@@ -39,6 +39,11 @@
   * [**Application building**](https://github.com/ds-stream/Airee-docs/wiki/Controller#application-building)
   * [**Creation of repositories**](https://github.com/ds-stream/Airee-docs/wiki/Controller#creation-of-repositories)
     * [**Run application**](https://github.com/ds-stream/Airee-docs/wiki/Controller#run-application)
+* [**GitHub CICD workflows**](https://github.com/ds-stream/Airee-docs/wiki/GitHub-CI-CD-workflows)
+  * [**List of context**](https://github.com/ds-stream/Airee-docs/wiki/GitHub-CI-CD-workflows#list-of-context)
+  * [**Overview**](https://github.com/ds-stream/Airee-docs/wiki/GitHub-CI-CD-workflows#overview)
+  * [**App repo**](https://github.com/ds-stream/Airee-docs/wiki/GitHub-CI-CD-workflows#app-repo)
+    * [**Build image web.yaml**](https://github.com/ds-stream/Airee-docs/wiki/GitHub-CI-CD-workflows#build_image_webyaml)
 
 * [**Flux**](https://github.com/ds-stream Airee-docs/wiki/Flux)
 
