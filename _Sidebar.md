@@ -52,7 +52,18 @@
     * [**cicdsetup.yaml**](https://github.com/ds-stream/Airee-docs/wiki/GitHub-CI-CD-workflows#cicdsetupyaml)
     * [**cicdpause.yaml**](https://github.com/ds-stream/Airee-docs/wiki/GitHub-CI-CD-workflows#cicdpauseyaml)
     * [**cicddestroy.yaml**](https://github.com/ds-stream/Airee-docs/wiki/GitHub-CI-CD-workflows#cicddestroyyaml)
-* [**Flux**](https://github.com/ds-stream Airee-docs/wiki/Flux)
+* [**Infrastructure, Application and Workspace Repos**](https://github.com/ds-stream/Airee-docs/wiki/Infrastructure,-Application-and-Workspace-Repos)
+  * [**List of context**](https://github.com/ds-stream/Airee-docs/wiki/Infrastructure,-Application-and-Workspace-Repos#list-of-context)
+  * [**Airee repos structure**](https://github.com/ds-stream/Airee-docs/wiki/Infrastructure,-Application-and-Workspace-Repos#airee-repos-structure)
+  * [**App repo**](https://github.com/ds-stream/Airee-docs/wiki/Infrastructure,-Application-and-Workspace-Repos#app-repo)
+    * [**app/**](https://github.com/ds-stream/Airee-docs/wiki/Infrastructure,-Application-and-Workspace-Repos#app)
+    * [**yamles/**](https://github.com/ds-stream/Airee-docs/wiki/Infrastructure,-Application-and-Workspace-Repos#yamles)
+    * [**yamles/airflow_mode_config**](https://github.com/ds-stream/Airee-docs/wiki/Infrastructure,-Application-and-Workspace-Repos#yamlesairflow_mode_config)
+    * [**Flux**](https://github.com/ds-stream/Airee-docs/wiki/Infrastructure,-Application-and-Workspace-Repos#flux)
+  * [**Workspace repo**](https://github.com/ds-stream/Airee-docs/wiki/Infrastructure,-Application-and-Workspace-Repos#workspace-repo)
+  * [**Infra rep**](https://github.com/ds-stream/Airee-docs/wiki/Infrastructure,-Application-and-Workspace-Repos#infra-repo)
+    * [**service/**](https://github.com/ds-stream/Airee-docs/wiki/Infrastructure,-Application-and-Workspace-Repos#service)
+    * [**storage/**](https://github.com/ds-stream/Airee-docs/wiki/Infrastructure,-Application-and-Workspace-Repos#storage)
 
 * [User manual][usermanual]
 
