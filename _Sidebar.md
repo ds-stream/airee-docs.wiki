@@ -94,6 +94,16 @@
   * [**Overview**](https://github.com/ds-stream/Airee-docs/wiki/Naming-convention#overview) 
   * [**Repository**](https://github.com/ds-stream/Airee-docs/wiki/Naming-convention#repository)
   * [**Services GCP**](https://github.com/ds-stream/Airee-docs/wiki/Naming-convention#services-gcp)
+* [**Guidelines and Tips**](https://github.com/ds-stream/Airee-docs/wiki/Guidelines-and-Tips)
+  * [**List of context**](https://github.com/ds-stream/Airee-docs/wiki/Guidelines-and-Tips#list-of-context)
+  * [**Overview**](https://github.com/ds-stream/Airee-docs/wiki/Guidelines-and-Tips#overview)
+  * [**Airee workspace create**](https://github.com/ds-stream/Airee-docs/wiki/Guidelines-and-Tips#airee-workspace-create)
+  * [**Airee workspace update**](https://github.com/ds-stream/Airee-docs/wiki/Guidelines-and-Tips#airee-workspace-update)
+  * [**Airee workspace destroy**](https://github.com/ds-stream/Airee-docs/wiki/Guidelines-and-Tips#airee-workspace-destroy)
+  * [**Airee DAG update**](https://github.com/ds-stream/Airee-docs/wiki/Guidelines-and-Tips#airee-dag-update)
+  * [**Update passwords in secret manager**](https://github.com/ds-stream/Airee-docs/wiki/Guidelines-and-Tips#update-passwords-in-secret-manager)
+  * [**Register domain in GCP and generate certificates**](https://github.com/ds-stream/Airee-docs/wiki/Guidelines-and-Tips#register-domain-in-gcp-and-generate-certificates)
+  * [**Airee pause infrastructure**](https://github.com/ds-stream/Airee-docs/wiki/Guidelines-and-Tips#airee-pause-infrastructure)
 
 
 
