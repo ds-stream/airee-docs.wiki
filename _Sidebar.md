@@ -10,7 +10,12 @@
   * [**Documentation**](https://github.com/ds-stream/Airee-docs/wiki#documentation)
   * [**Internal Roadmap**](https://github.com/ds-stream/Airee-docs/wiki#internal-roadmap)
   * [**Need Help**](https://github.com/ds-stream/Airee-docs/wiki#need-help)
-* [**Flux**](https://github.com/ds-stream/Airee-docs/wiki/Flux)
+* [**Get Started**](https://github.com/ds-stream/Airee-docs/wiki/Get-Started)
+  * [**Before you begin**](https://github.com/ds-stream/Airee-docs/wiki/Get-Started#before-you-begin)
+  * [**Prepare runner**](https://github.com/ds-stream/Airee-docs/wiki/Get-Started#prepare-runner)
+    * [**Clone GCP runner repository**](https://github.com/ds-stream/Airee-docs/wiki/Get-Started#clone-gcp-runner-repository)
+    * [**Create Runner**](https://github.com/ds-stream/Airee-docs/wiki/Get-Started#create-runner)
+* [**Flux**](https://github.com/ds-stream Airee-docs/wiki/Flux)
 
 * [User manual][usermanual]
 
