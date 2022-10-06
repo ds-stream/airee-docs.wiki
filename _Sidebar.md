@@ -78,6 +78,20 @@
   * [**[workspace_name]-admin_password**](https://github.com/ds-stream/Airee-docs/wiki/Secrets-management#workspace_name-admin_password)
   * [**[workspace_name]-fernet_key**](https://github.com/ds-stream/Airee-docs/wiki/Secrets-management#workspace_name-fernet_key)  
   * [**SSL certificates**](https://github.com/ds-stream/Airee-docs/wiki/Secrets-management#ssl-certificates)
+* [**Self hosted runner**](https://github.com/ds-stream/Airee-docs/wiki/Self-hosted-runner)
+  * [**List of context**](https://github.com/ds-stream/Airee-docs/wiki/Self-hosted-runner#list-of-context)
+  * [**Overview**](https://github.com/ds-stream/Airee-docs/wiki/Self-hosted-runner#overview)
+  * [**Azure version**](https://github.com/ds-stream/Airee-docs/wiki/Self-hosted-runner#azure-version)
+    * [**Diagram**](https://github.com/ds-stream/Airee-docs/wiki/Self-hosted-runner#diagram)
+    * [**Steps to execute**](https://github.com/ds-stream/Airee-docs/wiki/Self-hosted-runner#steps-to-execute)
+    * [**Description of the runner-statefulset.yaml-file**](https://github.com/ds-stream/Airee-docs/wiki/Self-hosted-runner#description-of-the-runner-statefulsetyaml-file)
+    * [**Description of the Dockerfile definition**](https://github.com/ds-stream/Airee-docs/wiki/Self-hosted-runner#description-of-the-dockerfile-definition) 
+  * [**GCP version**](https://github.com/ds-stream/Airee-docs/wiki/Self-hosted-runner#gcp-version)
+    * [**Description**](https://github.com/ds-stream/Airee-docs/wiki/Self-hosted-runner#description)
+    * [**How to use**](https://github.com/ds-stream/Airee-docs/wiki/Self-hosted-runner#how-to-use)
+    * [**Initial script steps**](https://github.com/ds-stream/Airee-docs/wiki/Self-hosted-runner#initial-script-steps)
+
+
 
 
 
