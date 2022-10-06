@@ -5,7 +5,7 @@
   - [build_image_web.yaml/](#build_image_webyaml)
   - [build_image_worker.yaml](#build_image_workeryaml)
 - [Workspace repo](#workspace-repo)
-  - [add_dags.yaml](#add_dags_yaml)
+  - [add_dags.yaml](#add_dagsyaml)
 - [Infra repo](#infra-repo)
   - [trigger_build_image.yaml](#trigger_build_imageyaml)
   - [cicdsetup.yaml](#cicdsetupyaml)
