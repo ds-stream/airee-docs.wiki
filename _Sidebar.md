@@ -90,6 +90,10 @@
     * [**Description**](https://github.com/ds-stream/Airee-docs/wiki/Self-hosted-runner#description)
     * [**How to use**](https://github.com/ds-stream/Airee-docs/wiki/Self-hosted-runner#how-to-use)
     * [**Initial script steps**](https://github.com/ds-stream/Airee-docs/wiki/Self-hosted-runner#initial-script-steps)
+* [**Naming convention**](https://github.com/ds-stream/Airee-docs/wiki/Naming-convention)
+  * [**Overview**](https://github.com/ds-stream/Airee-docs/wiki/Naming-convention#overview) 
+  * [**Repository**](https://github.com/ds-stream/Airee-docs/wiki/Naming-convention#repository)
+  * [**Services GCP**](https://github.com/ds-stream/Airee-docs/wiki/Naming-convention#services-gcp)
 
 
 
