@@ -6,6 +6,7 @@
 - [[workspace_name]-fernet_key](#workspace_name-fernet_key)
 
 
+
 # Overview
 We use Google Secret Manager to keep secrets. You can read secrets using the GCP panel. All secret names have a prefix pointing to the workspace they belong to. Secrets are exported as system variables when building the image.
 
