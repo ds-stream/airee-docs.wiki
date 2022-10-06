@@ -22,6 +22,8 @@
     * [**Create Airee workspace**](https://github.com/ds-stream/Airee-docs/wiki/Get-Started#create-airee-workspace)
     * [**Start using Airee**](https://github.com/ds-stream/Airee-docs/wiki/Get-Started#start-using-airee)
     * [**Destroy**](https://github.com/ds-stream/Airee-docs/wiki/Get-Started#destroy)
+* [**Airee workspace creation flowchart**](https://github.com/ds-stream/Airee-docs/wiki/Airee-workspace-creation-flowchart)
+  * [**List of context**](https://github.com/ds-stream/Airee-docs/wiki/Airee-workspace-creation-flowchart#list-of-context)
 * [**Flux**](https://github.com/ds-stream Airee-docs/wiki/Flux)
 
 * [User manual][usermanual]
