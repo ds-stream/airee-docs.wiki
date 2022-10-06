@@ -15,6 +15,13 @@
   * [**Prepare runner**](https://github.com/ds-stream/Airee-docs/wiki/Get-Started#prepare-runner)
     * [**Clone GCP runner repository**](https://github.com/ds-stream/Airee-docs/wiki/Get-Started#clone-gcp-runner-repository)
     * [**Create Runner**](https://github.com/ds-stream/Airee-docs/wiki/Get-Started#create-runner)
+  * [**Setup Airee**](https://github.com/ds-stream/Airee-docs/wiki/Get-Started#setup-airee)
+    * [**Fork templates**](https://github.com/ds-stream/Airee-docs/wiki/Get-Started#fork-templates)
+    * [**Clone Controller Repository**](https://github.com/ds-stream/Airee-docs/wiki/Get-Started#clone-controller-repository)
+    * [**Build Controller Application Image**](https://github.com/ds-stream/Airee-docs/wiki/Get-Started#build-controller-application-image)
+    * [**Create Airee workspace**](https://github.com/ds-stream/Airee-docs/wiki/Get-Started#create-airee-workspace)
+    * [**Start using Airee**](https://github.com/ds-stream/Airee-docs/wiki/Get-Started#start-using-airee)
+    * [**Destroy**](https://github.com/ds-stream/Airee-docs/wiki/Get-Started#destroy)
 * [**Flux**](https://github.com/ds-stream Airee-docs/wiki/Flux)
 
 * [User manual][usermanual]
