@@ -106,8 +106,3 @@
   * [**Airee pause infrastructure**](https://github.com/ds-stream/Airee-docs/wiki/Guidelines-and-Tips#airee-pause-infrastructure)
 
 
-
-
-
-* [User manual][usermanual]
-
