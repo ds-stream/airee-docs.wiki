@@ -36,6 +36,9 @@
   * [**List of context**](https://github.com/ds-stream/Airee-docs/wiki/Controller#list-of-context)
   * [**Overview**](https://github.com/ds-stream/Airee-docs/wiki/Controller#overview)
   * [**Configuration**](https://github.com/ds-stream/Airee-docs/wiki/Controller#configuration)
+  * [**Application building**](https://github.com/ds-stream/Airee-docs/wiki/Controller#application-building)
+  * [**Creation of repositories**](https://github.com/ds-stream/Airee-docs/wiki/Controller#creation-of-repositories)
+    * [**Run application**](https://github.com/ds-stream/Airee-docs/wiki/Controller#run-application)
 
 * [**Flux**](https://github.com/ds-stream Airee-docs/wiki/Flux)
 
