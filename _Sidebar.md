@@ -64,6 +64,14 @@
   * [**Infra rep**](https://github.com/ds-stream/Airee-docs/wiki/Infrastructure,-Application-and-Workspace-Repos#infra-repo)
     * [**service/**](https://github.com/ds-stream/Airee-docs/wiki/Infrastructure,-Application-and-Workspace-Repos#service)
     * [**storage/**](https://github.com/ds-stream/Airee-docs/wiki/Infrastructure,-Application-and-Workspace-Repos#storage)
+* [**Flux**](https://github.com/ds-stream/Airee-docs/wiki/Flux)
+  * [**List of context**](https://github.com/ds-stream/Airee-docs/wiki/Flux#list-of-context)
+  * [**Overview**](https://github.com/ds-stream/Airee-docs/wiki/Flux#overview)
+  * [**Bootstrap**](https://github.com/ds-stream/Airee-docs/wiki/Flux#bootstrap)
+  * [**Configuration**](https://github.com/ds-stream/Airee-docs/wiki/Flux#configuration)
+  * [**Source and Kustomize Controller**](https://github.com/ds-stream/Airee-docs/wiki/Flux#source-and-kustomize-controller)
+  * [**Image Automation**](https://github.com/ds-stream/Airee-docs/wiki/Flux#image-automation)
+
 
 * [User manual][usermanual]
 
