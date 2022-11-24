@@ -32,18 +32,18 @@ Airee delivers ready to use Terraform recipes for Kubernetes Custer deployment a
 You can transform our containerized Controller into a REST API that spins up Airflow instances on demand.
 
 # Architecture
-You like complicated schemas or you are visual learner and you do not find text description intriguing? Take a look on our architecture below and dive deeper into what is going on under the hood [here](https://github.com/ds-stream/Airee-docs/wiki/Airee-workspace-creation-flowchart).
-![](https://github.com/ds-stream/Airee-docs/blob/main/Wiki_images/Airee%20workspace%20creation.png)
+You like complicated schemas or you are visual learner and you do not find text description intriguing? Take a look on our architecture below and dive deeper into what is going on under the hood [here](https://github.com/ds-stream/airee-docs/wiki/Airee-workspace-creation-flowchart).
+![](https://github.com/ds-stream/airee-docs/blob/main/Wiki_images/Airee%20workspace%20creation.png)
 
 # Documentation
-Documentation of a product can be found in the [Wiki](https://github.com/ds-stream/Airee-docs/wiki) section of the repository. Below you can find links to repositories of Airee components:
+Documentation of a product can be found in the [Wiki](https://github.com/ds-stream/airee-docs/wiki) section of the repository. Below you can find links to repositories of Airee components:
 
 - [Controller](https://github.com/ds-stream/airee-controller)
-- [Infrastructure template](https://github.com/ds-stream/template_infra_dev)
-- [Application template](https://github.com/ds-stream/template_app_dev)
-- [Workspace data template](https://github.com/ds-stream/template_workspace_data_dev)
+- [Infrastructure template](https://github.com/ds-stream/airee-template-infra)
+- [Application template](https://github.com/ds-stream/airee-template-app)
+- [Workspace data template](https://github.com/ds-stream/airee-template-workspace-data)
 - [Airee local](https://github.com/ds-stream/airee_local)
-- [GitHub Actions self-hosted GKE runner](https://github.com/ds-stream/runner-container)
+- [GitHub Actions self-hosted GKE runner](https://github.com/ds-stream/airee-runner)
 
 # Internal Roadmap
 ![](https://github.com/ds-stream/Airee-docs/blob/main/Wiki_images/roadmap.PNG)
