@@ -12,7 +12,7 @@
   - [Initial script steps](#initial-script-steps)
 
 # Overview
-Link to GitHub repository: https://github.com/DsAirKube/runner-container
+Link to GitHub repository: https://github.com/ds-stream/airee-runner
 
 Yaml files such as runner-deployment.yaml and runner-statefulset.yaml create a Kubernetes deployment/statefulset object, which generates one POD, that contains two containers. First container launches a GitHub action runner and second container runs a daemon Docker. They cooperate with each other and therefore the runner is able to run Docker containers while executing CI/CD pipelines.
 
@@ -20,7 +20,7 @@ Runner allows you to run selected pipelines. Predefined yaml files of the CI / C
 
 # Azure Version
 ## Diagram
-![](https://github.com/ds-stream/Airee-docs/blob/main/Wiki_images/Diagram%20runner.png)
+![](https://github.com/ds-stream/airee-docs/blob/main/Wiki_images/Diagram%20runner.png)
 ## Steps to execute
 
 - Create GCP service account and generate keys. 
@@ -112,7 +112,7 @@ GOOGLE_IMPERSONATE_SERVICE_ACCOUNT - name of service account which is designed t
 replicas - number of desired and available runners
 
 ## Description of the Dockerfile definition
-You can find the original file [here](https://github.com/DsAirKube/runner-container/blob/main/docker-image/Dockerfile).
+You can find the original file [here](https://github.com/ds-stream/airee-runner/blob/main/docker-image/Dockerfile).
 This Dockerfile is designed to generate Docker runner image.
 The generated image contains tools such as: Docker CLI, gcloud, Terraform, kubectl.
 There are defined variables, few of them were described earlier. 
@@ -121,7 +121,7 @@ At the end of the Dockerfile there is `start.sh` script which contains the code,
 
 # GCP Version
 ## Description
-Link to GCP Runner branch [here](https://github.com/DsAirKube/runner-container/tree/gcp-runner)
+Link to GCP Runner branch [here](https://github.com/ds-stream/airee-runner/tree/gcp-runner)
 
 The GCP release includes much more automation than the original Azure release.
 Most of the steps described above for Azure are automated, but you may want to read the above description for better understanding how the GCP runner code works.
