@@ -11,7 +11,7 @@
 
 To give you the best understanding of the whole Airee infrastructure let's take a look at it from high level perspective and walk through an example of Airee workspace creation. This process touches all components used in the current solution, so you will be able to get familiar with all parts and their purpose.
 
-![](https://github.com/ds-stream/Airee-docs/blob/main/Wiki_images/Airee%20workspace%20creation.png)
+![](https://github.com/ds-stream/airee-docs/blob/main/Wiki_images/Airee%20workspace%20creation.png)
 
 # Prerequisites
 
@@ -26,7 +26,7 @@ To give you the best understanding of the whole Airee infrastructure let's take 
    - Service Account Token Creator
    - Storage Admin
  - you can set up runner using below instruction
-   - https://github.com/ds-stream/runner-container/blob/gcp-runner/README.md
+   - https://github.com/ds-stream/airee-runner/blob/gcp-runner/README.md
  - GitHub repository templates
  - GitHub Personal Access Token with below permissions:
    - repo:*
@@ -84,10 +84,10 @@ The whole process takes several minutes and ends up with the infrastructure work
 
 This is a default way to hold DAGs. During application installation on K8s we create PV and PVC for DAGs with size 1GB.
 All Airee PODs have volume mounted under /opt/airflow/airflow_dags.
-Everytime DAG file is added/modified/removed in workspace_data, [add_dags.yaml](https://github.com/ds-stream/Airee-docs/wiki/GitHub-CI-CD-workflows#add_dagsyaml) is called that updates it on NFS.  
+Everytime DAG file is added/modified/removed in workspace_data, [add_dags.yaml](https://github.com/ds-stream/airee-docs/wiki/GitHub-CI-CD-workflows#add_dagsyaml) is called that updates it on NFS.  
 
 ## DAGs mounted into image
 
 Optionally we can mount DAGs files into docker application image.
 This option can reduce network traffic (DAGs are scanned regularly), but every time DAG is changed scheduler and worker PODs need to be restarted - because of changed image.
-[add_dags.yaml](https://github.com/ds-stream/Airee-docs/wiki/GitHub-CI-CD-workflows#add_dagsyaml) is called to rebuild image which trigger [build_image_worker.yaml](https://github.com/ds-stream/Airee-docs/wiki/GitHub-CI-CD-workflows#build_image_workeryaml)
+[add_dags.yaml](https://github.com/ds-stream/airee-docs/wiki/GitHub-CI-CD-workflows#add_dagsyaml) is called to rebuild image which trigger [build_image_worker.yaml](https://github.com/ds-stream/airee-docs/wiki/GitHub-CI-CD-workflows#build_image_workeryaml)
