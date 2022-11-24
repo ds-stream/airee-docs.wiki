@@ -26,4 +26,3 @@ More information about fernet_key [Documentacion Airflow - Fernet](https://airfl
 # SSL certificates
 - [workspace_name]-airee_cert
 - [workspace_name]-airee_key
-- [workspace_name]-airee_pem
