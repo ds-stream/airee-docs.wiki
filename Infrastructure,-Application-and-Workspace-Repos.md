@@ -16,17 +16,17 @@
 # Airee repos structure
 There are three types of repositories: **app, infra, workspace**. 
 Repos structure is shown below:
-![](https://github.com/ds-stream/Airee-docs/blob/main/Wiki_images/Airee%20repositories%20structure.png)
+![](https://github.com/ds-stream/airee-docs/blob/main/Wiki_images/Airee%20repositories%20structure.png)
 - App repo contains Airflow yaml files, Flux configuration, Dockerfile to build Airflow image and gcp_main.sh script, that applies Kubernetes yamls.
 - Infra repo contains Terraform files with components required to build the whole infrastructure and to configure Kubernetes cluster.
 - Workspace repo contains DAG files.
 
 Each of these repos is templated by [cookiecutter](https://cookiecutter.readthedocs.io/en/stable/). Therefore in every repo there is cookiecutter.json file. This file defines the values, that are used to fill in wildcards.
 
-# [App repo](https://github.com/DsAirKube/template_app_dev)
+# [App repo](https://github.com/ds-stream/airee-template-app)
 App repo stores Airflow yaml files to get Airflow alive. There is [Flux](https://fluxcd.io/) also, which is an application to compare Kubernetes yamls state with GitHub repository and to apply changes to the cluster.
 
-Responsible for applying yamls to the cluster is **.github/workflows**. It stores GitHub workflow files. Description [here](https://dev.azure.com/AirKube/AirKube/_wiki/wikis/AirKube.wiki/77/GitHub-CI-CD-workflows).
+Responsible for applying yamls to the cluster is **.github/workflows**. It stores GitHub workflow files. Description [here](https://github.com/ds-stream/Airee-docs/wiki/GitHub-CI-CD-workflows#app-repo).
  
 ## app/
 App folder contains two files:  **airflow.cfg** and **requirements.txt**.
@@ -90,22 +90,22 @@ Directory contains [Flux](https://fluxcd.io/) configuration files. List of yamls
 - airee-kustomization.yaml
 - airee-source.yaml
 
-Flux documentation [here](https://github.com/ds-stream/Airee-docs/wiki/Flux).
+Flux documentation [here](https://github.com/ds-stream/airee-docs/wiki/Flux).
 
-# [Workspace repo](https://github.com/DsAirKube/template_workspace_data_dev)
-This repository stores DAG’s files, that are used in Airflow image build.  There is also **.github/workflows** directory, that stores GitHub workflow files. Description [here](https://dev.azure.com/AirKube/AirKube/_wiki/wikis/AirKube.wiki/77/GitHub-CI-CD-workflows).
+# [Workspace repo](https://github.com/ds-stream/airee-template-workspace-data)
+This repository stores DAG’s files, that are used in Airflow image build.  There is also **.github/workflows** directory, that stores GitHub workflow files. Description [here](https://github.com/ds-stream/airee-docs/wiki/GitHub-CI-CD-workflows#workspace-repo).
 
-# [Infra repo](https://github.com/DsAirKube/template_infra_dev)
+# [Infra repo](https://github.com/ds-stream/airee-template-infra)
 This repository stores Terraform files, that create whole infrastructure. Each of Terraform file has comments and links to the official documentation.
-Responsible for deploying infrastructure is .github/workflows. It stores GitHub workflow files. Description [here](https://dev.azure.com/AirKube/AirKube/_wiki/wikis/AirKube.wiki/77/GitHub-CI-CD-workflows).
+Responsible for deploying infrastructure is .github/workflows. It stores GitHub workflow files. Description [here](https://github.com/ds-stream/airee-docs/wiki/GitHub-CI-CD-workflows#infra-repo).
 
-![](https://github.com/ds-stream/Airee-docs/blob/main/Wiki_images/Airee%20Infra_repo.png)
+![](https://github.com/ds-stream/airee-docs/blob/main/Wiki_images/Airee%20Infra_repo.png)
 
 There are also two files: **destroy_infra.sh** and **sync_cloud.sh**.
 
 **destroy_infra.sh** is use to destroy the whole infrastructure in correct order
 
-**sync_cloud.sh** is use to monitor infrastructure's state (up/down). More information [here](https://dev.azure.com/AirKube/AirKube/_wiki/wikis/AirKube.wiki/74/Self-hosted-runner).
+**sync_cloud.sh** is use to monitor infrastructure's state (up/down). More information [here](https://github.com/ds-stream/Airee-docs/wiki/Self-hosted-runner).
 
 
 ## service/
