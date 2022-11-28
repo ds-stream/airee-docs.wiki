@@ -77,7 +77,7 @@ Prepare:
 
 
 ```bash
-docker run --rm controller -t <PERSONALTOKEN> -w <AIREE_WORKSPACE_NAME> -r small -e dev -p <GCP_PROJECT_ID> -l gcp,airee -s <GCP_BUCKET_NAME> -b airee_v1.1.0 -g <GITHUB_ORGANIZATION_NAME>
+docker run --rm controller create -t <PERSONALTOKEN> -w <AIREE_WORKSPACE_NAME> -r small -e dev -p <GCP_PROJECT_ID> -l gcp,airee -s <GCP_BUCKET_NAME> -b airee_v1.1.0 -g <GITHUB_ORGANIZATION_NAME>
 ```
 ![](https://github.com/ds-stream/airee-docs/blob/main/Wiki_images/create_airee.png)
 
