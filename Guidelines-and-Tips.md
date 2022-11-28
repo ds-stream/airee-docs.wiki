@@ -216,34 +216,10 @@ Steps needed to destroy Airflow workspace.
 
 Procedures
  
-step 1
-
-Go to file status.json in w_infra_dev repositorium
-w-workspace name
-
-step 2
-
-- [ ] Change content of the file status.json from:
-```
-{
-  "status": "up"
-}
-```
-to:
-```
-{
-  "status": "down"
-}
-```
-
-- [ ] Save your work and create git commit with commands:
-
+In order to start the infrastructure destruction procedure, execute the command:
 
 ```
-git pull
-git add .
-git commit -m 'Change in status from up to down'
-git push
+docker run --rm controller destroy -t <PERSONALTOKEN> -w <AIREE_WORKSPACE_NAME> -e dev -g <GITHUB_ORGANIZATION_NAME>
 ```
 
 Your workspace has been destroyed.
