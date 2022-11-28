@@ -456,5 +456,5 @@ Check your cluster if all changes to workloads are applied.
 In order to restart the infrastructure, execute the command:
 
 ```
-docker run --rm controller unpause -t <PERSONALTOKEN> -w <AIREE_WORKSPACE_NAME> -e dev -g <GITHUB_ORGANIZATION_NAME>
+docker run --rm controller start -t <PERSONALTOKEN> -w <AIREE_WORKSPACE_NAME> -e dev -g <GITHUB_ORGANIZATION_NAME>
 ```
