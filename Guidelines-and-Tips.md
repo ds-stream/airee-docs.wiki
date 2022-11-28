@@ -458,41 +458,14 @@ Before you begin make sure that all DAGs are not in the running state and they a
 
 Procedures
 
-In order to pause infrastructure you need to perform commit in repository:
-- [ ]  w_infra_dev 
-
-w - name of workspace
+In order to pause infrastructure you need to execute the command:
 
 step 1
 
-- Clone repositorium w_infra_dev with the command:
- 
-
-  `git clone repo w_infra_dev`
-
-
-- Go to and edit the status.json file.
-
-change from:
 ```
-{
-  "status": "up"
-}
-```
-to:
-```
-{
-  "status": "pause"
-}
-```
-- Save your changes and create a commit with commands:
-
+docker run --rm controller pause -t <PERSONALTOKEN> -w <AIREE_WORKSPACE_NAME> -e dev -g <GITHUB_ORGANIZATION_NAME>
 ```
 
-git add status.json
-git commit -m 'Suspend the infrastructure'
-git push
-```
 step 2
 
 Go to GitHub and check Actions tab.
@@ -503,3 +476,9 @@ step 3
 Login to GCP.
 Go to Kubernetes cluster.
 Check your cluster if all changes to workloads are applied.
+
+In order to restart the infrastructure, execute the command:
+
+```
+docker run --rm controller unpause -t <PERSONALTOKEN> -w <AIREE_WORKSPACE_NAME> -e dev -g <GITHUB_ORGANIZATION_NAME>
+```
