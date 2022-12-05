@@ -12,7 +12,7 @@
   - [Initial script steps](#initial-script-steps)
 
 # Overview
-Link to GitHub repository: https://github.com/ds-stream/airee-runner
+Link to GitHub repository: https://github.com/ds-stream/airee-runner-gcp
 
 Yaml files such as runner-deployment.yaml and runner-statefulset.yaml create a Kubernetes deployment/statefulset object, which generates one POD, that contains two containers. First container launches a GitHub action runner and second container runs a daemon Docker. They cooperate with each other and therefore the runner is able to run Docker containers while executing CI/CD pipelines.
 
@@ -105,14 +105,14 @@ REPO_URL - link to your GitHub organization
 RUNNER_LABELS - labels must match labels from CI/CD files .github/workflows/*.yaml. These labels will be visible in the runner list.
 
 GOOGLE_APPLICATION_CREDENTIALS - path to generated SA keys
-_Check example of pushing SA keys into kubernetes secrets_ [here](https://github.com/DsAirKube/runner-container/blob/main/k8s-yaml-files/token.yaml)
+_Check example of pushing SA keys into kubernetes secrets_ [here](https://github.com/ds-stream/airee-runner-az/blob/main/k8s-yaml-files/token.yaml)
 
 GOOGLE_IMPERSONATE_SERVICE_ACCOUNT - name of service account which is designed to set up Airee infrastructure.
 
 replicas - number of desired and available runners
 
 ## Description of the Dockerfile definition
-You can find the original file [here](https://github.com/ds-stream/airee-runner/blob/main/docker-image/Dockerfile).
+You can find the original file [here](https://github.com/ds-stream/airee-runner-az/blob/main/docker-image/Dockerfile).
 This Dockerfile is designed to generate Docker runner image.
 The generated image contains tools such as: Docker CLI, gcloud, Terraform, kubectl.
 There are defined variables, few of them were described earlier. 
@@ -121,7 +121,7 @@ At the end of the Dockerfile there is `start.sh` script which contains the code,
 
 # GCP Version
 ## Description
-Link to GCP Runner branch [here](https://github.com/ds-stream/airee-runner/tree/gcp-runner)
+Link to GCP Runner repo [here](https://github.com/ds-stream/airee-runner-gcp)
 
 The GCP release includes much more automation than the original Azure release.
 Most of the steps described above for Azure are automated, but you may want to read the above description for better understanding how the GCP runner code works.
