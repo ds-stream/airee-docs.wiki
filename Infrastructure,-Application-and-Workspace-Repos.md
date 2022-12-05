@@ -23,7 +23,7 @@ Repos structure is shown below:
 
 Each of these repos is templated by [cookiecutter](https://cookiecutter.readthedocs.io/en/stable/). Therefore in every repo there is cookiecutter.json file. This file defines the values, that are used to fill in wildcards.
 
-# [App repo](https://github.com/ds-stream/airee-template-app)
+# [App repo](https://github.com/ds-stream/airee-template-app-gcp)
 App repo stores Airflow yaml files to get Airflow alive. There is [Flux](https://fluxcd.io/) also, which is an application to compare Kubernetes yamls state with GitHub repository and to apply changes to the cluster.
 
 Responsible for applying yamls to the cluster is **.github/workflows**. It stores GitHub workflow files. Description [here](https://github.com/ds-stream/Airee-docs/wiki/GitHub-CI-CD-workflows#app-repo).
@@ -92,10 +92,10 @@ Directory contains [Flux](https://fluxcd.io/) configuration files. List of yamls
 
 Flux documentation [here](https://github.com/ds-stream/airee-docs/wiki/Flux).
 
-# [Workspace repo](https://github.com/ds-stream/airee-template-workspace-data)
+# [Workspace repo](https://github.com/ds-stream/airee-template-workspace-data-gcp)
 This repository stores DAG’s files, that are used in Airflow image build.  There is also **.github/workflows** directory, that stores GitHub workflow files. Description [here](https://github.com/ds-stream/airee-docs/wiki/GitHub-CI-CD-workflows#workspace-repo).
 
-# [Infra repo](https://github.com/ds-stream/airee-template-infra)
+# [Infra repo](https://github.com/ds-stream/airee-template-infra-gcp)
 This repository stores Terraform files, that create whole infrastructure. Each of Terraform file has comments and links to the official documentation.
 Responsible for deploying infrastructure is .github/workflows. It stores GitHub workflow files. Description [here](https://github.com/ds-stream/airee-docs/wiki/GitHub-CI-CD-workflows#infra-repo).
 
