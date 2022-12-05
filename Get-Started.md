@@ -45,9 +45,9 @@ This will take around 10-15 min, depends on local machine and network connection
 Fork Airee repositories templates to your GitHub organization. Keep naming, otherwise Controller configuration has to be changed.
 Please fork all branches.
 
-https://github.com/ds-stream/airee-template-infra  
-https://github.com/ds-stream/airee-template-app  
-https://github.com/ds-stream/airee-template-workspace-data  
+https://github.com/ds-stream/airee-template-infra-gcp  
+https://github.com/ds-stream/airee-template-app-gcp  
+https://github.com/ds-stream/airee-template-workspace-data-gcp  
 
 ## Clone Controller repository
 
