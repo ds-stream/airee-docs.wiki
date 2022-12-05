@@ -43,7 +43,7 @@ Documentation of a product can be found in the [Wiki](https://github.com/ds-stre
 - [Application template](https://github.com/ds-stream/airee-template-app-gcp)
 - [Workspace data template](https://github.com/ds-stream/airee-template-workspace-data-gcp)
 - [Airee local](https://github.com/ds-stream/airee_local)
-- [GitHub Actions self-hosted GKE runner](https://github.com/ds-stream/airee-runner)
+- [GitHub Actions self-hosted GKE runner](https://github.com/ds-stream/airee-runner-gcp)
 
 # Internal Roadmap
 ![](https://github.com/ds-stream/Airee-docs/blob/main/Wiki_images/roadmap.PNG)
