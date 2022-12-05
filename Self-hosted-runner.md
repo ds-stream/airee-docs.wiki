@@ -12,7 +12,9 @@
   - [Initial script steps](#initial-script-steps)
 
 # Overview
-Link to GitHub repository: https://github.com/ds-stream/airee-runner-gcp
+Link to GitHub repositories:  
+GCP version: https://github.com/ds-stream/airee-runner-gcp  
+Azure version: https://github.com/ds-stream/airee-runner-az  
 
 Yaml files such as runner-deployment.yaml and runner-statefulset.yaml create a Kubernetes deployment/statefulset object, which generates one POD, that contains two containers. First container launches a GitHub action runner and second container runs a daemon Docker. They cooperate with each other and therefore the runner is able to run Docker containers while executing CI/CD pipelines.
 
