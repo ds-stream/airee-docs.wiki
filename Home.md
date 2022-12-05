@@ -39,9 +39,9 @@ You like complicated schemas or you are visual learner and you do not find text 
 Documentation of a product can be found in the [Wiki](https://github.com/ds-stream/airee-docs/wiki) section of the repository. Below you can find links to repositories of Airee components:
 
 - [Controller](https://github.com/ds-stream/airee-controller)
-- [Infrastructure template](https://github.com/ds-stream/airee-template-infra)
-- [Application template](https://github.com/ds-stream/airee-template-app)
-- [Workspace data template](https://github.com/ds-stream/airee-template-workspace-data)
+- [Infrastructure template](https://github.com/ds-stream/airee-template-infra-gcp)
+- [Application template](https://github.com/ds-stream/airee-template-app-gcp)
+- [Workspace data template](https://github.com/ds-stream/airee-template-workspace-data-gcp)
 - [Airee local](https://github.com/ds-stream/airee_local)
 - [GitHub Actions self-hosted GKE runner](https://github.com/ds-stream/airee-runner)
 
