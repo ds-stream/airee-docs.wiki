@@ -18,7 +18,7 @@ Prepare:
 You can clone repository using this command:  
 
 ```bash
-git clone --branch airee_v1.2.1 https://github.com/ds-stream/airee-runner-gcp.git
+git clone --branch airee_v1.2.2 https://github.com/ds-stream/airee-runner-gcp.git
 ```
 
 ## Create runner
@@ -54,7 +54,7 @@ https://github.com/ds-stream/airee-template-workspace-data-gcp
 Clone latest version
 
 ```bash
-git clone --branch airee_v1.2.1 https://github.com/ds-stream/airee-controller.git
+git clone --branch airee_v1.2.2 https://github.com/ds-stream/airee-controller.git
 ```
 
 ## Build Controller application image
@@ -73,11 +73,11 @@ Prepare:
 - ID of GCP project  
 - Name of GCP bucket that will keep terraform state files, created/declare during runner creation.  
 - Name of your first Airee workspace! 
-- Current version of Airee - "airee_v1.2.1"
+- Current version of Airee - "airee_v1.2.2"
 
 
 ```bash
-docker run --rm controller create -t <PERSONALTOKEN> -w <AIREE_WORKSPACE_NAME> -r small -e dev -p <GCP_PROJECT_ID> -l gcp,airee -s <GCP_BUCKET_NAME> -b airee_v1.2.1 -g <GITHUB_ORGANIZATION_NAME>
+docker run --rm controller create -t <PERSONALTOKEN> -w <AIREE_WORKSPACE_NAME> -r small -e dev -p <GCP_PROJECT_ID> -l gcp,airee -s <GCP_BUCKET_NAME> -b airee_v1.2.2 -g <GITHUB_ORGANIZATION_NAME>
 ```
 ![](https://github.com/ds-stream/airee-docs/blob/main/Wiki_images/create_airee.png)
 
